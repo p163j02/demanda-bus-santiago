@@ -1,0 +1,40 @@
+periodo,zip,miembro,bytes_miembro,formato,corte_presente_en_panel
+2022-08,Datos/Fuentes/Etapas/Utiles/2022-08/etapas_082022_8al14_transparencia.zip,etapas_082022_8al14.csv,6951112730,csv,True
+2023-04,Datos/Fuentes/Etapas/Utiles/2023-04/etapas_042023_17al23_transparencia.zip,etapas_042023_17al23.csv,9414543229,csv,True
+2023-08,Datos/Fuentes/Etapas/Utiles/2023-08/etapas_082023_7al13.zip,etapas_082023_7al13.csv,1789011659,csv,True
+2023-11,Datos/Fuentes/Etapas/Utiles/2023-11/etapas_112023_6al12.zip,etapas_112023_6al12.csv,5965083405,csv,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-15.etapas.csv.gz,322886405,csv.gz,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-16.etapas.csv.gz,333432424,csv.gz,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-17.etapas.csv.gz,333608483,csv.gz,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-18.etapas.csv.gz,333884532,csv.gz,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-19.etapas.csv.gz,328260912,csv.gz,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-20.etapas.csv.gz,171031801,csv.gz,True
+2024-04,Datos/Fuentes/Etapas/Utiles/2024-04/etapas202404_transparencia_15al21.zip,etapas202404_transparencia_15al21/2024-04-21.etapas.csv.gz,92925038,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-18.etapas.csv.gz,328078829,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-19.etapas.csv.gz,333055972,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-20.etapas.csv.gz,335982818,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-21.etapas.csv.gz,331415834,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-22.etapas.csv.gz,322283551,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-23.etapas.csv.gz,169334989,csv.gz,True
+2024-11,Datos/Fuentes/Etapas/Utiles/2024-11/Tabla-de-Etapas- Nov24.zip,Tabla de Etapas/2024-11-24.etapas.csv.gz,129152580,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-21.etapas.csv.gz,334773901,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-22.etapas.csv.gz,340722265,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-23.etapas.csv.gz,337186170,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-24.etapas.csv.gz,341098143,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-25.etapas.csv.gz,325903025,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-26.etapas.csv.gz,172988820,csv.gz,True
+2025-04,Datos/Fuentes/Etapas/Utiles/2025-04/Tabla-de-etapas-011025.zip,etapas/2025-04-27.etapas.csv.gz,95726273,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-08.etapas.csv.gz,182807656,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-09.etapas.csv.gz,102902519,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-10.etapas.csv.gz,339169101,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-11.etapas.csv.gz,344619955,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-12.etapas.csv.gz,344494409,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-13.etapas.csv.gz,337599040,csv.gz,True
+2025-11,Datos/Fuentes/Etapas/Utiles/2025-11/Etapas_Nov_2025.zip,Tabla de Etapas/2025-11-14.etapas.csv.gz,329499818,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-11.etapas.csv.gz,180783345,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-12.etapas.csv.gz,102084116,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-13.etapas.csv.gz,342998620,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-14.etapas.csv.gz,345657215,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-15.etapas.csv.gz,348571895,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-16.etapas.csv.gz,347459895,csv.gz,True
+2026-04,Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip,Tabla de Etapas/2026-04-17.etapas.csv.gz,340736277,csv.gz,True

@@ -1,0 +1,7 @@
+sector,tipo_dia_etiqueta,promedio_subidas_dia,n_dias,min_subidas,max_subidas,variacion_pct,estado
+Oriente,Normal,363193.24582045455,44,74045.5456,448665.4406,0.0,descriptivo_no_causal
+Oriente,Feriado_IR,,0,,,,sin_observaciones
+Oriente,Feriado_RE,,0,,,,sin_observaciones
+Sur,Normal,225072.53403863637,44,52048.162299999996,286363.7488,0.0,descriptivo_no_causal
+Sur,Feriado_IR,,0,,,,sin_observaciones
+Sur,Feriado_RE,,0,,,,sin_observaciones

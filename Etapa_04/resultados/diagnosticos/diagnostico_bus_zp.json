@@ -1,0 +1,99 @@
+{
+  "lectura_completa": true,
+  "filas_por_modo_fuente": {
+    "METRO": 14535741,
+    "BUS": 11689685,
+    "ZP": 2957960,
+    "METROTREN": 488169
+  },
+  "miembros": [
+    {
+      "miembro": "Tabla de Etapas/2026-04-11.etapas.csv.gz",
+      "filas_leidas": 2766864,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-11"
+      ]
+    },
+    {
+      "miembro": "Tabla de Etapas/2026-04-12.etapas.csv.gz",
+      "filas_leidas": 1585544,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-12"
+      ]
+    },
+    {
+      "miembro": "Tabla de Etapas/2026-04-13.etapas.csv.gz",
+      "filas_leidas": 5027059,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-13"
+      ]
+    },
+    {
+      "miembro": "Tabla de Etapas/2026-04-14.etapas.csv.gz",
+      "filas_leidas": 5055365,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-14"
+      ]
+    },
+    {
+      "miembro": "Tabla de Etapas/2026-04-15.etapas.csv.gz",
+      "filas_leidas": 5108476,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-15"
+      ]
+    },
+    {
+      "miembro": "Tabla de Etapas/2026-04-16.etapas.csv.gz",
+      "filas_leidas": 5098041,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-16"
+      ]
+    },
+    {
+      "miembro": "Tabla de Etapas/2026-04-17.etapas.csv.gz",
+      "filas_leidas": 5030206,
+      "filas_desalineadas_excluidas": 0,
+      "fechas_reales": [
+        "2026-04-17"
+      ]
+    }
+  ],
+  "filas_desalineadas_excluidas": 0,
+  "criterio_estructura": "Solo filas con tantos campos como el encabezado. Exclusión explícita en integración histórica; no se reconstruyen campos ni se imputan claves de filas dañadas.",
+  "marcas_tiempo_fuera_formato_completo": 0,
+  "criterio_fecha": "Fecha ISO completa de tiempo_subida; reloj no imputado ni usado para crear la franja, que se valida desde media_hora_subida.",
+  "fechas_reales": [
+    "2026-04-11",
+    "2026-04-12",
+    "2026-04-13",
+    "2026-04-14",
+    "2026-04-15",
+    "2026-04-16",
+    "2026-04-17"
+  ],
+  "registros_objetivo_por_modo": {
+    "BUS": 4359683,
+    "ZP": 1208568
+  },
+  "factores_invalidos_objetivo_por_modo": {
+    "BUS": 0,
+    "ZP": 0
+  },
+  "sha256_zip": "0946b5fc94c2b5bde586835d05865f3a42578a62eeaa4ddbbe2156908ef06974",
+  "zip": "Datos/Fuentes/Etapas/Utiles/2026-04/Etapas-2026-04.zip",
+  "raw_coincide_con_relectura_bus": true,
+  "celdas_comunes": 4987,
+  "celdas_solo_reconstruidas": 0,
+  "celdas_solo_raw": 0,
+  "max_diferencia_absoluta": 9.094947017729282e-13,
+  "diferencia_abs_relativa_pct": 8.99892418394257e-16,
+  "periodo": "2026-04",
+  "factor": "fExpansionServicioPeriodoTS",
+  "limite": "No cambia la medida BUS. Conteos son registros, no pasajeros únicos. Factores inválidos anulan la variante expandida afectada, no se imputan. Diferencia descriptiva entre fuentes, no error de pronóstico ni equivalencia certificada. Las fechas de la semana Subidas no están certificadas por su panel de promedios."
+}

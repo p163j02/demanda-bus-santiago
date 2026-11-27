@@ -1,0 +1,233 @@
+{
+  "sha256_raw_antes": "ccf46777139bb92512ddf4081206522bef307d90a130f19d2d0f5618b8c83036",
+  "sha256_raw_integrado": "81c423abd8399f8089c67f026af46b7a75d87dc29e02bfbadeec0e700720726c",
+  "cortes_previos_preservados": [
+    "2024-04",
+    "2024-11",
+    "2025-04",
+    "2025-11",
+    "2026-04"
+  ],
+  "cortes_incorporados": [
+    "2022-08",
+    "2023-04",
+    "2023-08",
+    "2023-11"
+  ],
+  "filas_antes": 24951,
+  "filas_despues": 40745,
+  "fuentes": {
+    "2022-08": {
+      "lectura_completa": true,
+      "filas_por_modo_fuente": {
+        "METRO": 13520244,
+        "BUS": 7393547,
+        "ZP": 1167626,
+        "METROTREN": 332323
+      },
+      "miembros": [
+        {
+          "miembro": "etapas_082022_8al14.csv",
+          "filas_leidas": 22413740,
+          "filas_desalineadas_excluidas": 0,
+          "errores_csv_excluidos": 0,
+          "lineas_csv_excluidas": 0,
+          "fechas_reales": [
+            "2022-08-09",
+            "2022-08-10",
+            "2022-08-11",
+            "2022-08-12",
+            "2022-08-13",
+            "2022-08-14"
+          ]
+        }
+      ],
+      "filas_desalineadas_excluidas": 0,
+      "errores_csv_excluidos": 0,
+      "lineas_csv_excluidas": 0,
+      "fechas_no_asignables_fuente": 0,
+      "registros_objetivo_clave_invalida_excluidos": {
+        "fecha_no_asignable": 0,
+        "franja_no_asignable": 0
+      },
+      "criterio_estructura": "Integración histórica: se cuentan y excluyen segmentos CSV malformados, filas de anchura incorrecta y claves no asignables. Errores de comillas pueden consumir varias líneas; su población no se reconstruye. No se imputan claves ni factores. El modo predeterminado es estricto.",
+      "marcas_tiempo_fuera_formato_completo": 0,
+      "criterio_fecha": "Fecha ISO completa de tiempo_subida; reloj no imputado ni usado para crear la franja, que se valida desde media_hora_subida.",
+      "fechas_reales": [
+        "2022-08-09",
+        "2022-08-10",
+        "2022-08-11",
+        "2022-08-12",
+        "2022-08-13",
+        "2022-08-14"
+      ],
+      "registros_objetivo_por_modo": {
+        "BUS": 2712190
+      },
+      "factores_invalidos_objetivo_por_modo": {
+        "BUS": 0
+      },
+      "sha256_zip": "f8c88f4c2031186ea410d2a69b14b0a5fdce215a887032f8dde670e8312fcfd9",
+      "zip": "Datos/Fuentes/Etapas/Utiles/2022-08/etapas_082022_8al14_transparencia.zip"
+    },
+    "2023-04": {
+      "lectura_completa": true,
+      "filas_por_modo_fuente": {
+        "METRO": 17924202,
+        "BUS": 9701756,
+        "ZP": 2014280,
+        "METROTREN": 470966
+      },
+      "miembros": [
+        {
+          "miembro": "etapas_042023_17al23.csv",
+          "filas_leidas": 30111204,
+          "filas_desalineadas_excluidas": 0,
+          "errores_csv_excluidos": 0,
+          "lineas_csv_excluidas": 0,
+          "fechas_reales": [
+            "2023-04-17",
+            "2023-04-18",
+            "2023-04-19",
+            "2023-04-20",
+            "2023-04-21",
+            "2023-04-22",
+            "2023-04-23"
+          ]
+        }
+      ],
+      "filas_desalineadas_excluidas": 0,
+      "errores_csv_excluidos": 0,
+      "lineas_csv_excluidas": 0,
+      "fechas_no_asignables_fuente": 0,
+      "registros_objetivo_clave_invalida_excluidos": {
+        "fecha_no_asignable": 0,
+        "franja_no_asignable": 0
+      },
+      "criterio_estructura": "Integración histórica: se cuentan y excluyen segmentos CSV malformados, filas de anchura incorrecta y claves no asignables. Errores de comillas pueden consumir varias líneas; su población no se reconstruye. No se imputan claves ni factores. El modo predeterminado es estricto.",
+      "marcas_tiempo_fuera_formato_completo": 0,
+      "criterio_fecha": "Fecha ISO completa de tiempo_subida; reloj no imputado ni usado para crear la franja, que se valida desde media_hora_subida.",
+      "fechas_reales": [
+        "2023-04-17",
+        "2023-04-18",
+        "2023-04-19",
+        "2023-04-20",
+        "2023-04-21",
+        "2023-04-22",
+        "2023-04-23"
+      ],
+      "registros_objetivo_por_modo": {
+        "BUS": 3537115
+      },
+      "factores_invalidos_objetivo_por_modo": {
+        "BUS": 0
+      },
+      "sha256_zip": "a95516f6b1b2691a48b1abbd16fbaf1b3342ad5c87bb33fc9ba295931ffc7f2b",
+      "zip": "Datos/Fuentes/Etapas/Utiles/2023-04/etapas_042023_17al23_transparencia.zip"
+    },
+    "2023-08": {
+      "lectura_completa": true,
+      "filas_por_modo_fuente": {
+        "METRO": 3272025,
+        "BUS": 1867988,
+        "ZP": 451149,
+        "METROTREN": 82435
+      },
+      "miembros": [
+        {
+          "miembro": "etapas_082023_7al13.csv",
+          "filas_leidas": 5673597,
+          "filas_desalineadas_excluidas": 0,
+          "errores_csv_excluidos": 0,
+          "lineas_csv_excluidas": 0,
+          "fechas_reales": [
+            "2023-08-07",
+            "2023-08-08",
+            "2023-08-09",
+            "2023-08-10",
+            "2023-08-11"
+          ]
+        }
+      ],
+      "filas_desalineadas_excluidas": 0,
+      "errores_csv_excluidos": 0,
+      "lineas_csv_excluidas": 0,
+      "fechas_no_asignables_fuente": 0,
+      "registros_objetivo_clave_invalida_excluidos": {
+        "fecha_no_asignable": 0,
+        "franja_no_asignable": 0
+      },
+      "criterio_estructura": "Integración histórica: se cuentan y excluyen segmentos CSV malformados, filas de anchura incorrecta y claves no asignables. Errores de comillas pueden consumir varias líneas; su población no se reconstruye. No se imputan claves ni factores. El modo predeterminado es estricto.",
+      "marcas_tiempo_fuera_formato_completo": 0,
+      "criterio_fecha": "Fecha ISO completa de tiempo_subida; reloj no imputado ni usado para crear la franja, que se valida desde media_hora_subida.",
+      "fechas_reales": [
+        "2023-08-07",
+        "2023-08-08",
+        "2023-08-09",
+        "2023-08-10",
+        "2023-08-11"
+      ],
+      "registros_objetivo_por_modo": {
+        "BUS": 694485
+      },
+      "factores_invalidos_objetivo_por_modo": {
+        "BUS": 0
+      },
+      "sha256_zip": "3126c20f761507d507adf31fd5563e0007109e254aae3d07044049aef4a86b88",
+      "zip": "Datos/Fuentes/Etapas/Utiles/2023-08/etapas_082023_7al13.zip"
+    },
+    "2023-11": {
+      "lectura_completa": true,
+      "filas_por_modo_fuente": {
+        "METRO": 10927611,
+        "BUS": 6254549,
+        "ZP": 1520699,
+        "METROTREN": 291287,
+        "OTRO_O_INVALIDO": 1
+      },
+      "miembros": [
+        {
+          "miembro": "etapas_112023_6al12.csv",
+          "filas_leidas": 19003633,
+          "filas_desalineadas_excluidas": 7416,
+          "errores_csv_excluidos": 2070,
+          "lineas_csv_excluidas": 9556,
+          "fechas_reales": [
+            "2023-11-06",
+            "2023-11-07",
+            "2023-11-08",
+            "2023-11-09",
+            "2023-11-10"
+          ]
+        }
+      ],
+      "filas_desalineadas_excluidas": 7416,
+      "errores_csv_excluidos": 2070,
+      "lineas_csv_excluidas": 9556,
+      "fechas_no_asignables_fuente": 24,
+      "registros_objetivo_clave_invalida_excluidos": {
+        "fecha_no_asignable": 1,
+        "franja_no_asignable": 1
+      },
+      "criterio_estructura": "Integración histórica: se cuentan y excluyen segmentos CSV malformados, filas de anchura incorrecta y claves no asignables. Errores de comillas pueden consumir varias líneas; su población no se reconstruye. No se imputan claves ni factores. El modo predeterminado es estricto.",
+      "marcas_tiempo_fuera_formato_completo": 51,
+      "criterio_fecha": "Fecha ISO completa de tiempo_subida; reloj no imputado ni usado para crear la franja, que se valida desde media_hora_subida.",
+      "fechas_reales": [
+        "2023-11-06",
+        "2023-11-07",
+        "2023-11-08",
+        "2023-11-09",
+        "2023-11-10"
+      ],
+      "registros_objetivo_por_modo": {
+        "BUS": 2311887
+      },
+      "factores_invalidos_objetivo_por_modo": {
+        "BUS": 0
+      },
+      "sha256_zip": "777d814f726e7b23ddbb09cf2602071fb1eaeebb57a06387ffd80429514af8b9",
+      "zip": "Datos/Fuentes/Etapas/Utiles/2023-11/etapas_112023_6al12.zip"
+    }
+  },
+  "limite": "Relectura completa de los cuatro históricos, con exclusión explícita y contada de segmentos CSV malformados, filas desalineadas y claves no asignables, sin imputar fechas/franjas/factores. Totales de registros válidos observados; la población de las filas dañadas no es recuperable. No certifica los otros cortes preservados ni equivalencia con Subidas."
+}

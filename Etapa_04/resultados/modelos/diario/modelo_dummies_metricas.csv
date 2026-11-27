@@ -1,0 +1,3 @@
+sector,modelo,n_obs,n_feriados_ir,n_feriados_re,r2,rmse,mae,intercepto,coef_irrenunciable,coef_renunciable,estado_modelo
+Oriente,Solo intercepto (dummies no estimables),44,0,0,2.220446049250313e-16,113043.94767595748,83873.43229752063,363193.2458204546,,,sin_dummies_identificables
+Sur,Solo intercepto (dummies no estimables),44,0,0,-2.220446049250313e-16,71849.95750639687,56668.574747004124,225072.53403863634,,,sin_dummies_identificables

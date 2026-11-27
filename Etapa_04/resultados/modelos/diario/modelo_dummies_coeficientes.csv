@@ -1,0 +1,7 @@
+sector,variable,coeficiente,se,t_stat,p_valor,estado
+Oriente,intercepto,363193.2458204546,17239.040405337284,21.068066277517882,2.767884689656385e-24,estimado
+Oriente,feriado_irrenunciable,,,,,categoria_no_observada
+Oriente,feriado_renunciable,,,,,categoria_no_observada
+Sur,intercepto,225072.53403863634,10957.01579818392,20.541408188527132,7.466617128253533e-24,estimado
+Sur,feriado_irrenunciable,,,,,categoria_no_observada
+Sur,feriado_renunciable,,,,,categoria_no_observada

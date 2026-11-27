@@ -1,228 +1,248 @@
-# Plan de Ejecución — Recomendaciones del Profesor para la Etapa 4 / Feria de Data Science
+# Plan de ejecución — Recomendaciones del profesor para Etapa IV
 
-## Origen de las recomendaciones
+## 1. Alcance y regla de conservación
 
-Las siguientes indicaciones fueron entregadas por el profesor durante la presentación de la Etapa 3 (hoja "H3 Demanda de Pasajeros", filas 18-20):
+Este documento deja el trabajo pendiente para que lo implemente el usuario o un compañero. **La reorganización de archivos y el complemento diario están hechos; el reentrenamiento principal con Subidas, Ridge y Gradient Boosting no está implementado.**
 
-| Fila | Recomendación original | Interpretación |
-|------|------------------------|----------------|
-| 18 | "Recomiendo que se haga de lunes a Vier, sabado y domingo." | Trabajar **solo con días lunes a viernes** (laborales). Descartar sábado y domingo del análisis. |
-| 19 | "Identificar los feriados renunciables e irrenunciables, mediante una dummy" | Crear **dos variables dummy** que capturen el efecto de los feriados sobre la demanda. |
-| 20 | "Hacer la demanda mensual." | Agregar la demanda a nivel **mensual** en lugar de (o además de) trabajar con franjas de 30 minutos por tipo de día. |
+**No modificar ninguna etapa anterior.** Etapas I, II y III, sus datos, código, pruebas, notebooks y resultados quedan intactos. Las fuentes originales de `Datos/Fuentes/` tampoco se sobrescriben.
 
-Referencia visual de la estructura de dummies propuesta por el profesor en la pizarra:
+Si se necesita adaptar un archivo de Etapa III —o un helper de otra etapa—, **primero copiarlo a `Etapa_04` y trabajar únicamente sobre la copia**:
 
-```
- Fecha      | va  | vn  | DUMMY_1 (Irrenunciable) | DUMMY_2 (Renunciable)
-------------|-----|-----|-------------------------|----------------------
- Lun normal |  …  |  …  |           0             |          0
- Mar normal |  …  |  …  |           0             |          0
- ...        |     |     |                         |
- Feriado    |  …  |  …  |           1             |          0
- Irrenunc.  |     |     |                         |
- ...        |     |     |                         |
- Feriado    |  …  |  …  |           0             |          1
- Renunc.    |     |     |                         |
-```
+- Código de continuidad predictiva: `Etapa_04/codigo/subidas/` (carpeta futura).
+- Pruebas adaptadas: `Etapa_04/codigo/tests/`.
+- Paneles nuevos o copias de trabajo: `Etapa_04/datos/paneles/`.
+- Resultados nuevos: `Etapa_04/resultados/modelos/subidas/` (carpeta futura).
+- Registrar en la auditoría el archivo de origen, su SHA-256, la copia de destino y los cambios realizados.
+- Revisar en las copias **todos** los `ROOT`, `ENTRADA`, `SALIDA`, imports y rutas de las pruebas. Al agregar un nivel de carpeta, cambia el cálculo de `Path(__file__).resolve().parents[...]`. Ninguna salida debe apuntar a etapas anteriores.
+- No ejecutar los `main()` de Etapas II/III para producir salidas nuevas. Los CSV anteriores pueden consultarse en solo lectura; si deben transformarse, generar otro archivo en IV. No generar cachés ni otros archivos en carpetas anteriores durante la validación.
+- No duplicar ni extraer ZIP/XLSX enormes para este reentrenamiento: reutilizar primero los paneles auditados. Copiar código no significa copiar métricas antiguas como resultados nuevos.
 
----
+No se copiaron todavía los scripts de III porque esta entrega **documenta su adaptación futura**, no la implementa. El póster y la presentación quedan a cargo del usuario.
 
-## Evaluación de cada recomendación
+## 2. Recomendaciones y decisión metodológica vigente
 
-### R1. Filtrar solo días lunes a viernes (descartar sábado y domingo)
+### Origen
 
-**Estado actual:** El panel usa la columna `tipo_dia` con tres categorías: `LABORAL`, `SABADO`, `DOMINGO`. Los datos de Subidas del DTPM ya vienen promediados por tipo de día para una semana de referencia dentro de cada corte.
+Indicaciones del profesor durante Etapa III, hoja «H3 Demanda de Pasajeros», filas 18–20:
 
-**Impacto:**
-- Reduce la complejidad del análisis y focaliza en la demanda más predecible y de mayor volumen (días hábiles).
-- Elimina la variabilidad de fines de semana, que el modelo anterior detectó como fuente de mayor error (fila 16 del Excel: "Domingo genera mayor error").
-- Pasar de ~9.216 celdas comunales a ~3.072 (un tercio del total).
+| Fila | Texto original | Interpretación acordada |
+|---|---|---|
+| 18 | «Recomiendo que se haga de lunes a Vier, sabado y domingo.» | Trabajar solo con laborales/lunes a viernes; descartar sábado y domingo. |
+| 19 | «Identificar los feriados renunciables e irrenunciables, mediante una dummy» | Construir dos dummies a partir de fechas individuales. |
+| 20 | «Hacer la demanda mensual.» | Analizar cobertura y agregados mensuales, sin presentar semanas como meses completos. |
 
-**Viabilidad:** ✅ Alta. Es un filtro directo sobre `tipo_dia == "LABORAL"`. Si se trabaja con datos diarios de Etapas, es filtrar por `dayofweek < 5`.
+**Indicación oral adicional, comunicada por el usuario:** si gana la media histórica, el profesor propone Ridge porque la media es básica; idealmente espera que gane Gradient Boosting. Es una preferencia académica, no evidencia de superioridad. Deben informarse por separado el ganador por métricas y cualquier elección académica distinta.
 
-**Decisión a tomar:**
-- Si se usa el panel actual de Subidas: filtrar `tipo_dia == "LABORAL"`.
-- Si se reconstruye desde las tablas de Etapas (datos diarios): filtrar las fechas que caigan de lunes a viernes, lo cual permite trabajar con la granularidad diaria necesaria para las dummies de feriados.
+Las capturas originales están en `recomendaciones/recomendaciones.jpeg` y `recomendaciones/modelo_tablas.jpeg`.
 
-> [!IMPORTANT]
-> Para que las dummies de feriados (R2) tengan sentido, se necesitan datos con fecha individual (diarios), no promedios por tipo de día. Esto implica reconstruir la serie desde las tablas de **Etapas**, no desde los promedios de **Subidas**.
+### Dos líneas de trabajo, sin mezclar objetivos
 
----
+1. **Principal: continuidad predictiva con Subidas de Etapa III.** Mantener fuente, medida, sectores y franjas de 30 minutos; filtrar `tipo_dia == "LABORAL"` y reentrenar media histórica, último observado, Ridge y Gradient Boosting. Comparar versión anterior y nueva sobre las mismas filas laborales evaluables.
+2. **Complementaria: datos diarios de Etapas ya implementados.** Mantener el panel BUS expandido y sus auditorías para estudiar fechas, cobertura, feriados y agregados observados. Eventualmente usar información histórica compatible como predictor del objetivo Subidas, no como filas adicionales del mismo objetivo.
 
-### R2. Dummies de feriados irrenunciables y renunciables
+**Esta decisión sustituye el diseño anterior de Fase 4 bis que proponía Ridge/GB sobre demanda diaria de Etapas como continuación de III.** La implementación diaria existente se conserva. No se cambia automáticamente su medida a BUS+ZP ni se comparan sus MAE/WAPE directamente con III.
 
-**Concepto:** En Chile, los feriados se dividen en dos categorías legales:
+El filtro laboral de Subidas es viable sin reconstruir Etapas. Los promedios `LABORAL` no identifican fechas concretas: no permiten asignarles dummies de feriados individuales ni el día exacto de semana. Para R2 se necesitan fechas reales y categorías observadas; para R3, cobertura mensual suficiente. Cambiar algoritmo no resuelve esas carencias.
 
-| Tipo | Descripción | Ejemplos |
-|------|-------------|----------|
-| **Irrenunciable** | El trabajador no puede trabajar; el comercio cierra obligatoriamente. Efecto similar a un domingo. | 1 de enero, 1 de mayo, 18-19 de septiembre, 25 de diciembre |
-| **Renunciable** | El trabajador puede pactar trabajar; el comercio puede abrir. Efecto intermedio entre laboral y feriado irrenunciable. | Viernes Santo, 12 de octubre, 1 de noviembre, 8 de diciembre |
+## 3. Entradas, referencias y resultados de partida
 
-**Estructura propuesta (según la pizarra):**
+### Subidas: las mismas entradas de III
 
-```
-DUMMY_1 (feriado_irrenunciable): 1 si el día es feriado irrenunciable, 0 en caso contrario.
-DUMMY_2 (feriado_renunciable):   1 si el día es feriado renunciable, 0 en caso contrario.
-```
+III reutilizó el panel construido en II a partir de cuatro libros de Subidas, **no los ZIP diarios de Etapas**:
 
-Cuando ambas dummies son 0, es un día laboral normal. Las dummies son mutuamente excluyentes (un día no puede ser irrenunciable y renunciable a la vez).
+| Corte | Fuente original, bajo `Datos/Fuentes/Subidas/` |
+|---|---|
+| 2024-11 | `Subida_Paradero_Estacion_2024.11.xlsb` |
+| 2025-04 | `Subida_Paradero_Estacion_2025_04_v2.xlsb` |
+| 2025-11 | `Subidas_Paradero_Estacion_2025.11.xlsx` |
+| 2026-04 | `Subidas_Paradero_Estacion_2026.04_v3(1).xlsx` |
 
-**Feriados legales de Chile a considerar:**
+Punto de entrada recomendado: `Etapa_02/resultados/panel_demanda_bus_modelo.csv`, cotejado contra `Etapa_02/resultados/panel_demanda_bus.csv`, ambos en solo lectura. Son los archivos que valida `Etapa_03/codigo/base_reproducible.py`.
 
-| Fecha | Nombre | Tipo |
-|-------|--------|------|
-| 1 de enero | Año Nuevo | Irrenunciable |
-| Viernes Santo | (variable) | Renunciable |
-| Sábado Santo | (variable) | Renunciable |
-| 1 de mayo | Día del Trabajo | Irrenunciable |
-| 21 de mayo | Glorias Navales | Renunciable |
-| 20 de junio | Día Nac. de los Pueblos Indígenas | Renunciable |
-| 16 de julio | Virgen del Carmen | Renunciable |
-| 15 de agosto | Asunción de la Virgen | Renunciable |
-| 18 de septiembre | Fiestas Patrias | Irrenunciable |
-| 19 de septiembre | Glorias del Ejército | Irrenunciable |
-| 12 de octubre | Encuentro de Dos Mundos | Renunciable |
-| 31 de octubre | Día de las Iglesias Evangélicas | Renunciable |
-| 1 de noviembre | Día de Todos los Santos | Renunciable |
-| 8 de diciembre | Inmaculada Concepción | Renunciable |
-| 25 de diciembre | Navidad | Irrenunciable |
+- Mantener BUS, normalización geográfica/horaria y las mismas seis comunas de Oriente y diez del Sur.
+- Objetivo principal: `subidas_sector`, suma sectorial de promedios de Subidas por **corte × sector × tipo de día laboral × franja**. No es demanda diaria fechada, total mensual, pasajeros únicos ni demanda corregida por evasión.
+- El panel de modelado de II contiene ceros de relleno con `relleno_cero`. Conservar y auditar esa marca; no reinterpretarlos como ceros observados ni trasladar esa regla al panel diario de IV. Mantener la evaluación sobre objetivos de cobertura completa.
+- Cuatro cortes no forman una serie temporal continua. Más filas horarias no equivalen a más cortes independientes.
 
-> [!NOTE]
-> Algunos feriados tienen reglas especiales (ej. se mueven al lunes más cercano). Para los datos históricos, se debe verificar el calendario real de cada año. Se puede usar la librería `holidays` de Python con `holidays.Chile()` que ya incluye esta lógica.
+### Código que se podrá copiar/adaptar, no modificar en origen
 
-**Viabilidad:** ✅ Alta, pero **requiere datos diarios** (con fecha), no promedios por tipo de día. Las tablas de Etapas tienen fecha individual y permiten esta identificación.
+| Referencia en solo lectura | Uso de la futura copia en IV |
+|---|---|
+| `Etapa_03/codigo/base_reproducible.py` | Validación, perfil sectorial, baselines históricos y cobertura; adaptar al filtro laboral. |
+| `Etapa_03/codigo/comparacion_modelos.py` | Ridge, `HistGradientBoostingRegressor`, corrección de baselines en logaritmos y origen móvil. |
+| `Etapa_03/codigo/test_base_reproducible.py` | Adaptar pruebas de cobertura/temporalidad, sin reemplazar las de III. |
+| `Etapa_02/codigo/pronostico_sectorial_simple.py` y `Etapa_02/codigo/analisis_sectores.py` | Helpers usados por III; copiar también si requieren cambios. Revisar dependencias transitivas e impedir escritura en origen. |
+| `Etapa_03/resultados/hito_2/predicciones_modelos.csv` y `Etapa_03/resultados/hito_2/metricas_por_tipo_dia.csv` | Referencia congelada para comparar predicciones antiguas filtradas a laborales. |
+| `Etapa_04/codigo/tests/` | Mantener todas las pruebas del complemento diario. |
 
----
+### Qué muestran las métricas anteriores, no el futuro reentrenamiento
 
-### R3. Hacer la demanda mensual
+En III ganó la media histórica por WAPE conjunto de 2025-11 + 2026-04, considerando **todos los tipos de día**:
 
-**Concepto:** Agregar la demanda a nivel mensual, en lugar de (o complementariamente a) las franjas de 30 minutos por tipo de día.
+| Método | WAPE conjunto | MAE |
+|---|---:|---:|
+| Media histórica | 6,954 % | 472,009 |
+| Ridge (log) | 7,052 % | 478,650 |
+| Gradient Boosting (log) | 7,831 % | 531,507 |
+| Último observado | 9,176 % | 622,792 |
 
-**Impacto:**
-- Simplifica enormemente el análisis: de 48 franjas × 3 tipos de día = 144 combinaciones por comuna/corte, a **1 valor mensual** por comuna.
-- Permite construir una serie temporal mensual más larga si se integran más cortes.
-- Es más interpretable para la feria: "¿cuánta gente sube al bus en un mes en tal sector?".
+Fuente: `Etapa_03/resultados/hito_2/seleccion.json`. Gradient Boosting no ganó en ambos cortes.
 
-**Viabilidad:** ✅ Alta. Se suma `subidas_promedio` ponderando por la cantidad de días de cada tipo en el mes, o directamente desde datos diarios de Etapas.
+La desagregación laboral de esos modelos ya entrenados muestra:
 
-**Decisión a tomar:**
-- ¿Reemplaza al análisis por franja, o se hace adicionalmente?
-- ¿Se mantiene la desagregación por comuna o se trabaja solo a nivel sector?
+| Corte | Media histórica | Ridge | Gradient Boosting |
+|---|---:|---:|---:|
+| 2025-11 | 4,19 % | 3,88 % | 5,93 % |
+| 2026-04 | 5,37 % | 5,14 % | 2,86 % |
 
----
+**Esos modelos se entrenaron incluyendo otros tipos de día.** Esta tabla no demuestra el resultado de entrenar solo con laborales. GB sí mejoró algunas evaluaciones anteriores; el problema es su estabilidad, no una imposibilidad de mejorar.
 
-## Plan de Ejecución
+## 4. Estado del complemento diario implementado
 
-### Fase 0: Preparación de datos diarios
+Se completaron el diagnóstico de abril de 2026 y la integración histórica. Auditoría, fases 1–5 y notebook se ejecutaron desde el panel ampliado. `--desde-panel` reproduce las salidas sin releer/certificar registros fuente.
 
-> [!WARNING]
-> Las tres recomendaciones convergen en un cambio de granularidad: pasar de **promedios semanales por tipo de día** (panel de Subidas actual) a **datos diarios** (tablas de Etapas). Este es el paso más crítico y del que dependen las demás tareas.
+- Raw: **40.745 celdas, 58 fechas, nueve cortes y 16 comunas**. Lun-vie: **30.644 celdas y 44 fechas**; 10.101 descartadas (24,79 %).
+- Se leyeron completos los históricos `2022-08`, `2023-04`, `2023-08`, `2023-11`, conservando cinco cortes previos. Abril de 2026 se releyó para diagnóstico. Falta certificar los cuatro cortes 2024–2025 preservados.
+- Noviembre de 2023: **7.416 filas desalineadas, 2.070 segmentos CSV malformados y 9.556 líneas físicas consumidas excluidas**; además una fecha y una franja no asignables de registros objetivo. No se reconstruyen sus claves ni su población. La fecha aparente 2023-11-01 del lector anterior no aparece en la lectura estructural válida.
+- **7.639 celdas nominales ausentes**, sin rellenar como cero ni reducir el denominador ante días completos faltantes. Falta el lunes 2022-08-08 y los fines de semana anunciados de agosto/noviembre de 2023.
+- BUS expandido difiere de Subidas **18,77–29,72 %** en cuatro cortes comunes. En abril de 2026 BUS+ZP sin expansión fue más cercano: **0,73 % Oriente / 0,57 % Sur** sobre las mismas claves. Es diagnóstico, no equivalencia certificada ni cambio de objetivo.
+- **Cero feriados IR/RE observados**, incluso antes del filtro semanal. Las semanas no incluyen, por ejemplo, 2022-08-15, 2023-11-01 o 2025-04-18. No observado no significa efecto cero.
+- Los cortes tienen cuatro o cinco días lun-vie: **17,39–25 %** de las fechas hábiles del mes. Ningún mes tiene fechas y celdas completas; `subidas_mes_lun_vie` permanece vacío. No extrapolar `subidas_total` a demanda mensual real.
+- OLS coincide con media histórica porque solo identifica intercepto. En abril de 2026, WAPE OLS/media **17,65 % / 23,60 %**, último corte **0,99 % / 3,52 %** (Oriente/Sur), con 39 días anteriores y cinco evaluados por sector. El último corte no gana siempre. Agosto de 2023 tiene volumen muy bajo cuya representatividad no se certificó.
 
-- [ ] **0.1** Inventariar los CSV de Etapas disponibles en `Datos/Fuentes/Etapas/Utiles/` y confirmar qué períodos cubren con fechas individuales.
-- [ ] **0.2** Definir el pipeline de lectura y limpieza de las tablas de Etapas:
-  - Filtrar por modo BUS.
-  - Mantener las comunas de Oriente y Sur ya definidas.
-  - Preservar la fecha individual (`fecha`) como índice temporal.
-- [ ] **0.3** Construir un panel diario con la estructura:
+IR significa los cinco feriados obligatorios del comercio de Ley 19.973: 1 de enero, 1 de mayo, 18–19 de septiembre y 25 de diciembre. RE representa los demás feriados nacionales del catálogo `holidays.Chile` 2022–2026, incluidos traslados/adicionales. No se modelan todas las excepciones individuales, electorales o regionales; no se supone un efecto domingo ni cierre universal de todo trabajo.
 
-```
-fecha | comuna | sector | subidas | media_hora (opcional) | feriado_irrenunciable | feriado_renunciable | dia_semana
-```
+### Fase 0: preparación y auditoría diaria
 
-- [ ] **0.4** Validar el panel diario contra los promedios del panel actual de Subidas como control de consistencia.
+- [x] **0.1** Inventariar ZIP/miembros y fechas anunciadas en `Datos/Fuentes/Etapas/Utiles/`.
+- [x] **0.2** Leer CSV/CSV.gz, separadores, BOM y alias históricos; validar estructura, claves, factores BUS, fechas ISO y franjas observadas sin imputarlas.
+- [x] **0.3** Construir el panel diario BUS expandido con fecha/comuna/sector/franja, conservando ausencias como ausencias.
+- [x] **0.4** Cotejar contra Subidas con denominadores independientes; equivalencia no confirmada. Ver `resultados/diagnosticos/validacion_con_subidas_resumen.csv`.
+- [ ] **0.5** Releer/certificar los cuatro cortes 2024–2025 preservados y ampliar el contraste de definición/representatividad.
+- [x] **0.6** Diagnosticar BUS/BUS+ZP y registros/expansión en abril de 2026, controlando el raw. Ver `resultados/diagnosticos/diagnostico_bus_zp*` y `resultados/diagnosticos/diagnostico_control_raw.csv`.
+- [x] **0.7** Integrar históricos transaccionalmente, con exclusiones contadas, hashes, preservación e idempotencia. Ver `resultados/auditoria/extraccion_historicos.json`.
 
-### Fase 1: Filtro lunes a viernes (R1)
+El modo predeterminado es estricto. La integración histórica usa cuarentena explícita: cuenta segmentos, filas, líneas y claves excluidas, sin recuperar población ni imputar factores. Una comilla dañada puede consumir líneas posteriores. Una repetición sin datos nuevos conserva bytes/mtime del raw y el informe vigente; un informe faltante o desactualizado puede regenerarse sin reescribir raw. La guardia de concurrencia rechaza una edición del raw detectada durante la extracción. Fechas compartidas entre miembros ZIP se rechazan hasta certificar particiones sin solapamiento.
 
-- [ ] **1.1** Filtrar el panel diario para conservar solo `dia_semana` ∈ {0, 1, 2, 3, 4} (lunes a viernes en Python).
-- [ ] **1.2** Documentar cuántos registros se descartan y verificar la distribución resultante.
-- [ ] **1.3** Generar estadísticas descriptivas del panel filtrado vs. el original para confirmar el impacto.
+### Fase 1: filtro lunes a viernes del complemento (R1)
 
-### Fase 2: Variables dummy de feriados (R2)
+- [x] **1.1** Conservar `dia_semana` en `{0,1,2,3,4}`, incluidos feriados que caigan lun-vie.
+- [x] **1.2** Documentar filas descartadas y distribución de fechas.
+- [x] **1.3** Publicar el impacto antes/después en `resultados/auditoria/impacto_filtro_lun_vie.csv`.
 
-- [ ] **2.1** Instalar o importar la librería `holidays`:
-  ```bash
-  pip install holidays
-  ```
-- [ ] **2.2** Generar el calendario de feriados chilenos para los años relevantes (2022-2026) usando `holidays.Chile()`.
-- [ ] **2.3** Clasificar cada feriado como irrenunciable o renunciable según la ley chilena.
-  - La librería `holidays` lista los feriados pero no siempre distingue el tipo. Puede requerirse un mapeo manual complementario.
-- [ ] **2.4** Crear las dos columnas dummy en el panel diario:
-  ```python
-  df['feriado_irrenunciable'] = df['fecha'].apply(es_irrenunciable).astype(int)
-  df['feriado_renunciable']   = df['fecha'].apply(es_renunciable).astype(int)
-  ```
-- [ ] **2.5** Verificar que las dummies sean mutuamente excluyentes y que los días con dummy = 1 que caen en fin de semana ya fueron excluidos en la Fase 1.
-- [ ] **2.6** Análisis exploratorio: comparar la demanda promedio en días normales vs. feriados irrenunciables vs. feriados renunciables.
+El reentrenamiento laboral de **Subidas** es una tarea distinta, pendiente en 4 bis.
 
-### Fase 3: Demanda mensual (R3)
+### Fase 2: dummies de feriados (R2)
 
-- [ ] **3.1** Agregar el panel diario (ya filtrado lun-vie) a nivel mensual:
-  ```python
-  df_mensual = df.groupby(['año_mes', 'sector', 'comuna'])['subidas'].sum().reset_index()
-  ```
-- [ ] **3.2** Generar la serie temporal mensual por sector y/o comuna.
-- [ ] **3.3** Visualizar tendencia y estacionalidad de la demanda mensual.
-- [ ] **3.4** Evaluar si se puede construir un modelo de pronóstico mensual (ej. media móvil, suavizamiento exponencial, o regresión con las dummies como predictoras).
+- [x] **2.1** Incorporar `holidays` con versión fijada en `requirements.txt`.
+- [x] **2.2** Generar calendario nacional 2022–2026 con traslados y feriados adicionales.
+- [x] **2.3** Clasificar IR/RE con el alcance legal anterior.
+- [x] **2.4** Crear `feriado_irrenunciable`, `feriado_renunciable` y `es_feriado` por fecha real.
+- [x] **2.5** Verificar dummies binarias/excluyentes y filtro lun-vie.
+- [ ] **2.6** Conseguir feriados observados y días normales comparables para estimar diferencias; hoy las categorías feriadas tienen cero días.
 
-### Fase 4: Modelado con dummies (integración R1+R2+R3)
+### Fase 3: agregados mensuales y cobertura (R3)
 
-- [ ] **4.1** Especificar el modelo de regresión con las dummies:
-  ```
-  Subidas_diarias ~ β₀ + β₁·feriado_irrenunciable + β₂·feriado_renunciable + controles
-  ```
-- [ ] **4.2** Estimar el modelo y evaluar la significancia de los coeficientes de las dummies.
-- [ ] **4.3** Interpretar: ¿cuántas subidas menos (o más) hay en un feriado irrenunciable vs. un día normal? ¿Y en uno renunciable?
-- [ ] **4.4** Comparar el desempeño de este modelo con el modelo anterior (media histórica) usando WAPE o MAE.
+- [x] **3.1** Agregar por mes de fecha/sector/comuna; `subidas_total` es suma observada, no total mensual.
+- [x] **3.2** Publicar días y cobertura de fechas/celdas, dejando el total mensual vacío sin cobertura íntegra.
+- [ ] **3.3** Conseguir meses con cobertura suficiente para estudiar tendencia/estacionalidad. La figura actual es promedio diario por mes de referencia, no tendencia mensual certificada.
+- [x] **3.4** Evaluar viabilidad de pronóstico mensual: no viable con la muestra actual; no entrenado.
 
-### Fase 5: Preparación para la feria
+Ponderar promedios de Subidas por días del mes sería una estimación bajo supuestos, no un total mensual observado. No implementarla ni presentarla como medición real dentro de este plan.
 
-- [ ] **5.1** Preparar visualizaciones claras del efecto de feriados sobre la demanda.
-- [ ] **5.2** Integrar los resultados en el póster/presentación de la feria.
-- [ ] **5.3** Documentar las mejoras respecto a la etapa anterior.
-- [ ] **5.4** Preparar el notebook final reproducible con todo el pipeline.
+### Fase 4: análisis diario complementario con dummies
 
----
+- [x] **4.1** Implementar OLS con intercepto y dummies identificables.
+- [ ] **4.2** Estimar efectos/significancia IR/RE cuando existan categorías observadas; hoy coeficientes y p-valores no identificables quedan vacíos.
+- [ ] **4.3** Interpretar diferencias observadas, sin causalidad ni efecto cero por falta de datos.
+- [x] **4.4** Evaluar OLS, media histórica y último corte sobre fechas comunes, entrenando con cortes anteriores. Mantener resultados en `resultados/modelos/diario/`.
 
-## Dependencias y riesgos
+WAPE/cobertura diarios están en **proporción**. `pred_ultimo_corte` es la media diaria sectorial del corte inmediatamente anterior, no último día. No mezclar métricas individuales con comunes ni ajuste dentro de muestra con pronóstico. El perfil horario exige comunas/fechas normales completas y conserva 48 franjas con huecos vacíos.
 
-| Riesgo | Mitigación |
-|--------|------------|
-| Las tablas de Etapas no cubren todos los períodos necesarios | Usar los períodos disponibles; documentar la cobertura real |
-| La librería `holidays` no distingue irrenunciable/renunciable | Crear un diccionario manual con la clasificación legal |
-| Pocos feriados caen en días lunes-viernes dentro de los datos | Documentar la limitación; el efecto puede no ser estadísticamente significativo con pocos datos |
-| El cambio de granularidad (semanal → diario) introduce inconsistencias | Validar cruzadamente contra los promedios ya conocidos |
+## 5. Fase 4 bis: continuidad con Subidas y reentrenamiento laboral (pendiente)
 
----
+**Primera implementación futura:** conservar el objetivo de III y comparar cuatro métodos. No necesita nuevos feriados ni volver a extraer ZIP diarios.
 
-## Archivos esperados en `Etapa_04/`
+- [ ] **4.5 Copias, entrada y filtro.** Copiar los archivos necesarios de III y helpers que se deban adaptar a las carpetas indicadas en §1. Redirigir salidas/imports/rutas antes de ejecutar. Validar los dos paneles de II y producir en IV un panel laboral, por ejemplo `datos/paneles/panel_subidas_laboral.csv`, con sus marcas de cobertura. Filtrar laborales **antes** de construir ejemplos de entrenamiento, baselines y umbrales. Mantener claves, medida y 16 comunas, sin rellenar ausencias nuevas ni alterar II/III. Revisar las aserciones heredadas de tres tipos de día y sus fixtures.
+- [ ] **4.6 Variables y antecedentes.** Empezar con las variables de III compatibles con el objetivo: media histórica y último observado anteriores, hora seno/coseno, mes/temporada y sector. Al quedar solo `LABORAL`, quitar dummies constantes de tipo de día. Mantener inicialmente el esquema conjunto con indicador de sector; no dividir modelos sin una razón del diagnóstico. Para cada fila, incluso de entrenamiento, calcular antecedentes usando cortes estrictamente anteriores a **su propio corte**. Nunca incorporar datos del corte objetivo a media/último/umbrales ni fingir fechas individuales de sus promedios. Conservar las transformaciones en logaritmos y revertirlas antes de medir errores; validar finitud y no negatividad.
+- [ ] **4.7 Cuatro métodos y parámetros.** Reentrenar media histórica, último observado, Ridge y `HistGradientBoostingRegressor` exclusivamente con ejemplos laborales. Usar regularización y árboles conservadores; fijar semilla y parámetros. Codificación/escalado se ajustan solo dentro del entrenamiento. No copiar automáticamente el ajuste de `RidgeCV` de III: elegir alpha con validación por cortes completos dentro del entrenamiento o fijarlo de antemano si no hay cortes suficientes. Lo mismo para GB. Agregar únicamente una versión compatible y fijada de `scikit-learn` a `Etapa_04/requirements.txt`; III usa 1.7.2, pero eso no certifica compatibilidad con el entorno actual de IV.
+- [ ] **4.8 Evaluación y comparación justa.** Mantener origen móvil: prueba 2025-11 con objetivos de entrenamiento 2025-04; prueba 2026-04 con objetivos 2025-04 y 2025-11, cuyos predictores ya usan historia anterior. No dividir aleatoriamente franjas/días ni tratar todas las filas como cortes independientes. Publicar MAE, WAPE, sesgo, número de filas/cortes y cobertura por sector, franja, corte y conjunto. Comparar los cuatro métodos individualmente y sobre intersección común de claves completas; sin soporte, métricas vacías. Comparar además predicciones antiguas de III filtradas a `LABORAL` contra las nuevas sobre **exactamente las mismas claves**; recalcular métricas de ambos lados allí. Documentar si WAPE se guarda como proporción o porcentaje: III usa `WAPE_pct`, IV diario usa proporción. No cruzarlos sin conversión ni comparar diferentes objetivos.
+- [ ] **4.9 Pruebas y etiquetas.** Adaptar y mantener pruebas: cambiar objetivos del corte evaluado o futuros no altera sus predicciones ni parámetros; primer corte sin historia no inventa pronóstico; la media/último de una fila no usa su propio corte; cuatro modelos comparten claves comunes; filas incompletas no se convierten en observadas; solo hay laborales en entrenamiento y prueba. Si se conservan etiquetas Bajo/Medio/Alto, recalcular umbrales con antecedentes laborales positivos, sin fuga, y usar idénticos umbrales para comparar versiones. No presentar etiquetas históricas distintas como una comparación justa ni llamarlo un clasificador nuevo. Verificar hashes de etapas anteriores antes/después y ejecutar todas las pruebas de IV.
+- [ ] **4.10 Entrega y selección.** Trabajar sobre las copias `codigo/subidas/base_reproducible.py` y `codigo/subidas/comparacion_modelos.py`, con pruebas en `codigo/tests/`. Guardar predicciones, métricas individuales/comunes, comparación anterior/nueva, cobertura y auditoría en `resultados/modelos/subidas/`; separar preparación/baselines y comparación si ambos scripts generan archivos de igual nombre. `seleccion.json` debe registrar variables, parámetros, versiones, fuentes/hash, cortes, soporte y criterio. Fijar criterio y tolerancia de empate **antes** de evaluar: WAPE conjunto común como principal, MAE/sesgo/estabilidad como contexto. Si se prefiere Ridge por empate práctico o encargo académico, declararlo por separado del ganador numérico. No forzar que gane GB. Documentar comandos desde la raíz, añadir la reproducción del modelado principal al notebook o a un notebook propio de IV y aclarar que `pipeline_completo.py` sigue ejecutando el complemento diario. No incorporar entrenamiento pendiente a ese pipeline silenciosamente ni sobrescribir sus resultados OLS.
 
-```
+**Criterio de cierre de 4 bis:** cuatro métodos reentrenados con laborales; referencia anterior comparada sobre las mismas filas; parámetros/tuning sin fuga; cobertura y ganador transparentes; reproducción documentada; pruebas aprobadas; ninguna escritura en etapas anteriores. No declarar mejora antes de obtener esas salidas.
+
+## 6. Fase 4 ter: mejoras posteriores, en este orden (pendiente)
+
+Primero ejecutar 4 bis sin variables nuevas para aislar el efecto del filtro/reentrenamiento. Después probar cambios de uno en uno bajo el mismo protocolo, sin optimizar repetidamente sobre el resultado de abril de 2026.
+
+- [ ] **4.11 Diagnóstico de errores y ajustes justificados.** Examinar residuos/sesgo por sector, franja, punta/valle y corte. Probar interacciones hora × sector o temporada × perfil si el diagnóstico lo justifica; revisar regularización, profundidad, hojas y aprendizaje con validación temporal interna. Contrastar un modelo conjunto con uno por sector solo si la historia lo permite. Registrar qué cambio aporta mejora estable frente a baselines, no solo una mejor cifra en un corte.
+- [ ] **4.12 Más históricos compatibles de Subidas.** Inventariar los libros locales y, si hace falta, consultar el portal DTPM; auditar estructura, modo, comunas, franjas, tipo de día, unidad y revisiones de versión antes de integrarlos. No asumir que todos los históricos son compatibles ni que los nueve ZIP actuales agotan publicaciones. Abril 2024 no tiene referencia válida en el panel actual: el enlace revisado entregaba abril 2025. Integrar nuevos cortes solo en IV, con procedencia/cobertura, y conservar un experimento sobre los mismos objetivos de evaluación para medir el aporte de más historia. Más cortes pueden ayudar, no garantizan mejora.
+- [ ] **4.13 Etapas como predictor histórico: ablación con/sin.** Mantener Subidas como objetivo. Antes de combinar, comprobar medida, cobertura, sectores/franjas y **fecha real de publicación/disponibilidad** de Etapas. Probar solo información de cortes anteriores realmente disponible en el momento del pronóstico: nivel/tendencia de actividad o perfil horario histórico, según compatibilidad. No concatenar Subidas y BUS expandido como una sola demanda; no sustituir el objetivo por la variante más cercana ni usar Etapas del corte pronosticado si se publica después. Comparar el **mismo modelo**, mismos cortes y claves comunes, con y sin esos predictores; reportar cobertura perdida y si aportan mejora consistente. Las ausencias de predictores no se rellenan con cero; cualquier tratamiento futuro se aprende solo en entrenamiento y se documenta.
+
+No usar ZIP de Viajes como reemplazo automático: miden otra unidad. Para feriados y mensual, buscar observaciones reales de esas fechas y meses completos en una línea complementaria, no solucionar la carencia cambiando modelo.
+
+## 7. Fase 5: documentación y entrega
+
+- [x] **5.1** Figuras de demanda observada, perfil, coeficientes y falta de feriados, sin efectos inventados.
+- [ ] **5.2** Póster/presentación: a cargo del usuario, fuera del alcance del asistente.
+- [x] **5.3** Documentar metodología, diagnóstico y límites, sin afirmar mejora respecto a III.
+- [x] **5.4** Notebook reproducible del complemento diario y pruebas; por defecto reutiliza el raw ampliado.
+- [x] **5.5** Reorganizar archivos actuales en subcarpetas, actualizar rutas/documentación y dejar este plan de continuidad sin modificar etapas anteriores.
+
+## 8. Organización vigente y carpetas futuras
+
+Rutas relativas a `Etapa_04/`:
+
+```text
 Etapa_04/
+├── README.md
+├── plan_recomendaciones_profesor.md
+├── requirements.txt
 ├── codigo/
-│   ├── construir_panel_diario.py      # Fase 0: lee Etapas y construye panel diario
-│   ├── clasificar_feriados.py         # Fase 2: genera dummies de feriados
-│   ├── agregar_mensual.py             # Fase 3: agrega a nivel mensual
-│   └── modelo_con_dummies.py          # Fase 4: modelo con variables dummy
+│   ├── fase_0_panel_diario.py … fase_5_visualizaciones.py
+│   ├── validar_panel_diario.py
+│   ├── diagnostico_etapas_subidas.py
+│   ├── integrar_historicos.py
+│   ├── pipeline_completo.py          # complemento diario actual
+│   ├── tests/                        # pruebas actuales y futuras
+│   └── subidas/                      # FUTURO: copias adaptadas de III
 ├── datos/
-│   ├── panel_diario_lun_vie.csv       # Panel filtrado lunes a viernes
-│   ├── feriados_chile.csv             # Catálogo de feriados con clasificación
-│   └── demanda_mensual.csv            # Serie mensual agregada
+│   ├── paneles/                      # raw, lun-vie, dummies; futuro panel Subidas
+│   ├── agregados/                    # demanda mensual observada y cobertura
+│   └── calendario/                   # feriados_chile.csv
 ├── resultados/
-│   ├── analisis_efecto_feriados.csv   # Comparación demanda normal vs. feriados
-│   └── modelo_dummies_metricas.csv    # Métricas del modelo con dummies
-├── recomendaciones/
-│   ├── recomendaciones.jpeg           # Captura del Excel del profesor
-│   └── modelo_tablas.jpeg             # Captura de la pizarra (estructura dummies)
-├── plan_recomendaciones_profesor.md   # Este archivo
-└── README.md
+│   ├── auditoria/                    # inventario, cobertura, integración, filtro
+│   ├── diagnosticos/                 # BUS/ZP, control raw y cotejo con Subidas
+│   ├── modelos/
+│   │   ├── diario/                   # OLS y baselines diarios vigentes
+│   │   └── subidas/                  # FUTURO: cuatro modelos y comparación con III
+│   └── figuras/                      # cuatro PNG diarios
+├── notebooks/
+│   └── etapa_iv_reproducible.ipynb    # complemento diario; principal pendiente
+└── recomendaciones/
+    ├── recomendaciones.jpeg
+    └── modelo_tablas.jpeg
 ```
 
----
+Las carpetas marcadas **FUTURO** no existen todavía. Los módulos productivos actuales conservan sus nombres y ubicación en `codigo/` para no cambiar su mecanismo de imports; las pruebas se separaron en `codigo/tests/`. Los comandos vigentes están en [README.md](README.md).
 
-## Prioridad sugerida de ejecución
+## 9. Prioridad, riesgos y decisiones que no deben ocultarse
 
-1. **Fase 0** es bloqueante — sin datos diarios no se pueden hacer las dummies ni el filtro real por día de semana.
-2. **Fase 1** es trivial una vez que se tiene la Fase 0.
-3. **Fase 2** es el aporte más valioso para la feria: demuestra conocimiento de dominio (leyes laborales chilenas) y técnica (codificación dummy).
-4. **Fase 3** es independiente y puede hacerse en paralelo con la Fase 2.
-5. **Fases 4 y 5** integran todo para la presentación final.
+1. **Siguiente tarea: 4 bis** sobre Subidas, preservando II/III. No esperar nuevos feriados para el experimento laboral.
+2. Evaluar errores/regularización de 4.11; después más históricos de Subidas compatibles (4.12).
+3. Solo con compatibilidad/disponibilidad verificadas, hacer ablación histórica de Etapas (4.13).
+4. En paralelo, certificar fuentes pendientes y buscar feriados/meses completos para 0.5, 2.6, 3.3, 4.2–4.3. No sustituir el objetivo predictivo principal para resolver esos límites.
+
+| Riesgo | Regla |
+|---|---|
+| Pocos cortes independientes y tuning inestable | Parámetros conservadores/fijos o validación temporal interna; más franjas no resuelven la escasez de cortes. |
+| Fuga por antecedentes, transformaciones o publicación tardía | Cada fila usa información anterior; ajustes/tuning solo en entrenamiento; verificar disponibilidad real. |
+| Mezclar fuentes, unidades o soporte | Subidas sigue siendo el objetivo principal; medidas y métricas diarias van separadas; comparar sobre claves comunes. |
+| Corrupción noviembre 2023 y volumen bajo agosto 2023 | Exclusiones contadas y representatividad pendiente; no imputar ni eliminar cortes para favorecer el ranking. |
+| Cero feriados y meses incompletos | Efectos/totales no estimables; conseguir observaciones, no fabricar ceros ni extrapolar. |
+| Preferencia por Ridge/GB | Separar elección académica de ganador por métricas; informar si gana un baseline. |
+| Repetir pruebas sobre abril 2026 | Evaluación retrospectiva, no ciega; reservar otro corte futuro si se busca una prueba final independiente. |
+| Adaptaciones que escriban en III/II | Copiar antes de editar; redirigir rutas/imports; verificar hashes de las etapas anteriores al cerrar. |
+
+No se consultó nuevamente el portal para este plan ni se certificó compatibilidad de históricos adicionales o aporte de Etapas. No hay mejora demostrada por la ampliación propuesta. No usar estos resultados como certificación de pasajeros reales ni para decisiones operativas de flota/frecuencias.

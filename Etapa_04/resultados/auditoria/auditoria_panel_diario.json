@@ -1,0 +1,25 @@
+{
+  "entradas_sha256": {
+    "Etapa_04/datos/paneles/panel_diario_raw.csv": "81c423abd8399f8089c67f026af46b7a75d87dc29e02bfbadeec0e700720726c",
+    "Etapa_02/resultados/panel_demanda_bus.csv": "b5c9909712bb417cf06b42a229110ad1f1ae8eb162d14cd9293fca254b878a2c"
+  },
+  "filas_raw": 40745,
+  "fechas_raw": 58,
+  "filas_lun_vie": 30644,
+  "cortes_en_panel": [
+    "2022-08",
+    "2023-04",
+    "2023-08",
+    "2023-11",
+    "2024-04",
+    "2024-11",
+    "2025-04",
+    "2025-11",
+    "2026-04"
+  ],
+  "cortes_fuente_sin_procesar": [],
+  "celdas_ausentes_no_rellenadas": 7639,
+  "celdas_ausentes_incluyendo_cortes_no_procesados": 7639,
+  "base_cobertura": "Fechas anunciadas por los nombres de miembros ZIP; no certifican la cobertura real de los registros. Un día entero ausente no reduce el denominador.",
+  "limite": "Cotejo descriptivo, no equivalencia certificada: BUS expandido de Etapas vs. Subidas. Denominador independiente basado en fechas anunciadas; ver resultados/auditoria/extraccion_historicos.json y resultados/diagnosticos/diagnostico_bus_zp.json para las fuentes re-leídas y variantes. No es una métrica predictiva."
+}
