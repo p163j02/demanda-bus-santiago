@@ -1,0 +1,45 @@
+{
+  "n_panel": 20736,
+  "n_laborales_sectoriales": 3072,
+  "n_perfil": 384,
+  "n_descartadas_tipo_dia": 6144,
+  "ceros_relleno": 79,
+  "sectores": {
+    "Oriente": [
+      "LAS CONDES",
+      "VITACURA",
+      "LO BARNECHEA",
+      "PROVIDENCIA",
+      "LA REINA",
+      "ÑUÑOA"
+    ],
+    "Sur": [
+      "LA CISTERNA",
+      "EL BOSQUE",
+      "SAN BERNARDO",
+      "LA PINTANA",
+      "SAN RAMÓN",
+      "SAN MIGUEL",
+      "LA GRANJA",
+      "SAN JOAQUÍN",
+      "PEDRO AGUIRRE CERDA",
+      "LO ESPEJO"
+    ]
+  },
+  "periodos": [
+    "2024-11",
+    "2025-04",
+    "2025-11",
+    "2026-04"
+  ],
+  "fuentes_sha256": {
+    "Etapa_02/resultados/panel_demanda_bus_modelo.csv": "9885744697fecf1d5be90ab2909e00bbfffd95aaa1758372d5813a1120e3b33f",
+    "Etapa_02/resultados/panel_demanda_bus.csv": "b5c9909712bb417cf06b42a229110ad1f1ae8eb162d14cd9293fca254b878a2c"
+  },
+  "entorno": {
+    "python": "3.14.10",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "alcance": "Cotejo entre paneles auditados de II; libros no releídos. Rellenos no observados."
+}

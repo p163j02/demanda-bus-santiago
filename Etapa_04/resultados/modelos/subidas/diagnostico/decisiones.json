@@ -1,0 +1,14 @@
+{
+  "estado_4_11": "diagnostico_completado_sin_nuevo_ajuste",
+  "estado_4_12": "inventario_local_completado_compatibilidad_pendiente",
+  "estado_4_13": "bloqueado_por_compatibilidad_y_disponibilidad_no_certificadas",
+  "motivos": [
+    "Con cuatro cortes, 2025-11 tiene solo un corte objetivo de entrenamiento: no hay validación temporal interna.",
+    "2026-04 permite una sola partición interna; su resultado ya fue examinado. No se optimiza repetidamente sobre él.",
+    "El filtro y los parámetros conservadores se evaluaron juntos: no atribuir causalmente su diferencia solo al filtro.",
+    "No se separan modelos por sector ni se añaden interacciones sin más historia y un corte independiente.",
+    "Inventario no equivale a estructura/unidad revisada ni integración. No se extrajeron ZIP/XLSX.",
+    "Etapas no entra como predictor: no hay fecha real de publicación certificada ni equivalencia de medida."
+  ],
+  "siguiente": "Auditar candidatos Subidas 2023 (estructura, modo, comunas, tipo_dia, unidad y revisiones); integrar solo en IV y reservar otro corte."
+}

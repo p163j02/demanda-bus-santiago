@@ -1,0 +1,37 @@
+[
+  {
+    "origen": "Etapa_03/codigo/base_reproducible.py",
+    "sha256_origen": "63ea6f14b24473bf680202512568c6d9dcd0f72a74f249993f76e718a875ce46",
+    "destino": "Etapa_04/codigo/subidas/base_reproducible.py",
+    "sha256_destino": "120cf3b1fe0c52499b571568349f9dacca8ec0b13980fb155337215a2f8e2347",
+    "cambios": "ROOT parents[3]; salidas solo IV; imports locales; valida paneles II; filtra LABORAL antes de agregados/historia/umbrales; elimina cotejo obligatorio con métricas de II; audita cobertura y primer corte."
+  },
+  {
+    "origen": "Etapa_03/codigo/comparacion_modelos.py",
+    "sha256_origen": "319b1d1e143c7437679094144f027a52229317f04c0fb7fca88578620bb73f4e",
+    "destino": "Etapa_04/codigo/subidas/comparacion_modelos.py",
+    "sha256_destino": "bd2c2cf715adb4e248de54953f458d69188b8a9e71080e2c722030a0b50a5a83",
+    "cambios": "Imports locales y salidas IV; seis variables no constantes; StandardScaler/Ridge alpha 10; GB conservador sin early stopping; historia propia por fila; claves comunes y métricas vacías; comparación III/IV con mismo nominal y umbrales; selección/versión/hashes/ajustes."
+  },
+  {
+    "origen": "Etapa_02/codigo/pronostico_sectorial_simple.py",
+    "sha256_origen": "ca50fe493778d43113eaaa1c235c0f164a12aeb3a86dfa606f971af007f39223",
+    "destino": "Etapa_04/codigo/subidas/pronostico_sectorial_simple.py",
+    "sha256_destino": "49b7fe7404a54f1897bfc5d69ba415d6bfe2b93bb063690ce6edf74e0dde9238",
+    "cambios": "Conserva función de baselines; solo laborales; admite primer corte sin historia; elimina main antiguo y dependencias de figuras."
+  },
+  {
+    "origen": "Etapa_02/codigo/analisis_sectores.py",
+    "sha256_origen": "638fca2db2b0d77dec570fc525210f2621195456c2a428a7224bab8452b274df",
+    "destino": "Etapa_04/codigo/subidas/analisis_sectores.py",
+    "sha256_destino": "0a4beb282ffc65ed3ad3ee18d856236deb058b7f4972349ccc46d4fcf9fda1a3",
+    "cambios": "Conserva constantes y función de etiquetas sin main/imports/salidas de II."
+  },
+  {
+    "origen": "Etapa_03/codigo/test_base_reproducible.py",
+    "sha256_origen": "c3a85754a7705e6e2fc82e16212787180af7540b32aaf33e872c434ad848e72e",
+    "destino": "Etapa_04/codigo/tests/test_subidas_base.py",
+    "sha256_destino": "fe65bc6f6b620a311c1e7d362ec806489115e1e9703466ace0f3cab0960b6882",
+    "cambios": "Importa subidas.base_reproducible de IV; conserva cinco pruebas de III sobre fixture laboral."
+  }
+]

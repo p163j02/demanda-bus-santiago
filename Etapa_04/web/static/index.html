@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evaluación retrospectiva y cobertura de perfiles horarios de demanda BUS en Oriente y Sur de Santiago.">
+  <title>Demanda BUS · Santiago</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="Demanda BUS Santiago, inicio"><span class="brand-mark" aria-hidden="true">BUS</span><span>Demanda BUS <small>Santiago · Etapa IV</small></span></a>
+      <a class="api-link" href="/docs">Explorar API <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="contenido" class="container">
+    <section class="intro" aria-labelledby="titulo">
+      <p class="eyebrow">Subidas laborales · Oriente y Sur</p>
+      <h1 id="titulo">¿Cómo cambia la demanda<br>durante el día?</h1>
+      <p class="lead">Explore los perfiles horarios y contraste cuatro métodos sobre las mismas franjas. Los datos corresponden a cortes históricos, no a un servicio en tiempo real.</p>
+      <p class="scope-note">La medida es la suma sectorial de promedios de Subidas por franja de 30 minutos. No representa pasajeros únicos ni un total mensual.</p>
+    </section>
+    <p id="estado" role="status" aria-live="polite">Cargando resultados auditados…</p>
+    <div id="error" class="error" role="alert" hidden><p id="error-texto"></p><button id="reintentar" type="button">Reintentar</button></div>
+    <div id="dashboard" hidden>
+      <section class="panel" aria-labelledby="perfil-titulo">
+        <div class="section-heading"><div><p class="eyebrow">01 / Perfil horario</p><h2 id="perfil-titulo">Observado frente a predicho</h2></div><span class="tag">Solo LABORAL</span></div>
+        <form id="filtros" class="filters">
+          <label>Corte de evaluación<select id="periodo" name="periodo"></select></label>
+          <label>Sector<select id="sector" name="sector"></select></label>
+          <label>Versión del modelo<select id="version" name="version"></select></label>
+        </form>
+        <ul class="legend" id="leyenda" aria-label="Series y patrones del gráfico"></ul>
+        <figure>
+          <svg id="perfil-grafico" viewBox="0 0 1000 330" role="img" aria-labelledby="grafico-titulo" aria-describedby="grafico-descripcion leyenda">
+            <title id="grafico-titulo">Perfil de demanda observado y predicciones</title>
+            <desc id="grafico-descripcion">Los datos completos están disponibles en la tabla de franjas.</desc>
+          </svg>
+          <figcaption id="perfil-nota"></figcaption>
+        </figure>
+        <details class="detail-table"><summary>Ver datos de las 48 franjas y su cobertura</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de franjas, desplazamiento horizontal">
+            <table><caption id="franjas-caption">Datos del perfil seleccionado</caption><thead id="franjas-head"></thead><tbody id="franjas-body"></tbody></table>
+          </div>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="evaluacion-titulo">
+        <div class="section-heading"><div><p class="eyebrow">02 / Evaluación comparable</p><h2 id="evaluacion-titulo">¿Qué método tiene menor error?</h2></div>
+          <label class="check-label"><input type="checkbox" id="conjunto" checked> Ambos cortes y sectores</label></div>
+        <p id="alcance-metricas" class="muted"></p>
+        <div class="cards">
+          <article class="stat"><h3>Mejor WAPE de IV</h3><p class="stat-value" id="mejor-wape">—</p><p id="mejor-metodo" class="muted"></p></article>
+          <article class="stat"><h3>MAE del mejor método</h3><p class="stat-value" id="mejor-mae">—</p><p class="muted">En la unidad del objetivo</p></article>
+          <article class="stat"><h3>Cobertura común</h3><p class="stat-value" id="cobertura">—</p><p id="soporte" class="muted"></p></article>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de modelos, desplazamiento horizontal">
+          <table><caption>III filtrada y IV laboral: mismas claves y objetivos</caption>
+            <thead><tr><th scope="col">Método</th><th scope="col">WAPE IV</th><th scope="col">WAPE III</th><th scope="col">Diferencia IV − III</th><th scope="col">MAE IV</th><th scope="col">Sesgo IV</th></tr></thead>
+            <tbody id="metricas-body"></tbody>
+          </table>
+        </div>
+        <p class="muted">WAPE y sesgo están en porcentaje. Una diferencia negativa de WAPE favorece a IV; un sesgo positivo indica sobreestimación. Las métricas se recalculan desde las predicciones, sin promediar porcentajes.</p>
+        <div class="finding"><span class="finding-label">Lectura del resultado</span><p id="hallazgo"></p></div>
+      </section>
+      <section class="panel" aria-labelledby="estabilidad-titulo">
+        <div class="section-heading"><div><p class="eyebrow">03 / Estabilidad entre cortes</p><h2 id="estabilidad-titulo">Un buen corte no basta</h2></div></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="WAPE por corte, desplazamiento horizontal">
+          <table><caption>WAPE de IV por corte, ambos sectores; comparación en claves comunes dentro de cada corte</caption><thead id="estabilidad-head"></thead><tbody id="estabilidad-body"></tbody></table>
+        </div>
+        <p id="estabilidad-estado" class="muted" role="status" hidden></p>
+        <p class="muted">Estos dos cortes no son una prueba independiente del desempeño futuro. No se usa este dashboard para volver a ajustar los modelos.</p>
+      </section>
+      <section class="limits" aria-labelledby="limites-titulo">
+        <div><p class="eyebrow">04 / Alcance de la evidencia</p><h2 id="limites-titulo">Qué podemos concluir</h2><p>Comparamos pronósticos retrospectivos del perfil horario. La interfaz conserva las ausencias y muestra cuánta información respalda cada resultado.</p></div>
+        <ul>
+          <li><strong>Historia limitada.</strong> Dos cortes de prueba; las franjas de un mismo corte no son observaciones independientes.</li>
+          <li><strong>Feriados sin observaciones.</strong> El complemento diario no permite estimar sus efectos.</li>
+          <li><strong>Meses incompletos.</strong> No hay totales mensuales observados con cobertura íntegra.</li>
+          <li><strong>Fuentes distintas.</strong> No se mezclan las métricas diarias de Etapas con el objetivo Subidas.</li>
+        </ul>
+      </section>
+      <details class="provenance"><summary>Procedencia de los resultados</summary><p>Snapshot de tres archivos de Etapa IV, cargado al iniciar la API. Si se regeneran, reinicie el servidor. La API no expone los registros fuente ni ejecuta entrenamiento.</p><ul id="fuentes"></ul></details>
+    </div>
+  </main>
+  <footer class="container footer"><span>Proyecto académico · Evaluación reproducible</span><span>Sin recomendaciones operativas de flota</span></footer>
+</body>
+</html>

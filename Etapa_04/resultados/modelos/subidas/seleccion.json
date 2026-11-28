@@ -1,0 +1,329 @@
+{
+  "criterio": "Menor WAPE_pct conjunto sobre claves completas comunes de 2025-11 + 2026-04",
+  "tolerancia_empate_pp": 0.1,
+  "ganador_numerico": "Último observado",
+  "eleccion_academica": "Último observado",
+  "empatados_practicos": [
+    "Último observado"
+  ],
+  "regla_academica": "Preferir Ridge solo dentro de 0.1 pp del mejor WAPE; no forzar GB.",
+  "variables": [
+    "log_media",
+    "log_ultimo",
+    "hora_sin",
+    "hora_cos",
+    "temporada_nov",
+    "sector_sur"
+  ],
+  "ridge_alpha": 10.0,
+  "ridge_escalado": "StandardScaler solo entrenamiento",
+  "gb_parametros": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_samples_leaf": 10,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 0
+  },
+  "tuning": "Parámetros fijos a priori; sin validación aleatoria ni tuning externo",
+  "pruebas": [
+    "2025-11",
+    "2026-04"
+  ],
+  "ajustes": [
+    {
+      "periodo": "2025-11",
+      "metodo": "Ridge (log)",
+      "n_entreno": 87,
+      "cortes_entreno": [
+        "2025-04"
+      ],
+      "estado": "ajustado",
+      "entrenamiento_sha256": "cce418c1ecfb71a526bb28974c7c2452f09fba7be562371685845c4a8bf2fc04",
+      "coeficientes": [
+        -0.12876726411105308,
+        -0.12876726411105313,
+        -0.0031869587122329854,
+        -0.07326596283798126,
+        0.0,
+        0.024752218353135555
+      ],
+      "intercepto": 0.15147956651755573,
+      "media_escalado": [
+        8.321310445367486,
+        8.321310445367486,
+        -0.0645656270484636,
+        -0.07679218992260417,
+        0.0,
+        0.47126436781609193
+      ],
+      "escala": [
+        2.1103195397455097,
+        2.1103195397455097,
+        0.7094961617910178,
+        0.6975309568575025,
+        1.0,
+        0.49917358047375787
+      ]
+    },
+    {
+      "periodo": "2025-11",
+      "metodo": "Gradient Boosting (log)",
+      "n_entreno": 87,
+      "cortes_entreno": [
+        "2025-04"
+      ],
+      "estado": "ajustado",
+      "entrenamiento_sha256": "cce418c1ecfb71a526bb28974c7c2452f09fba7be562371685845c4a8bf2fc04",
+      "n_iter": 200
+    },
+    {
+      "periodo": "2026-04",
+      "metodo": "Ridge (log)",
+      "n_entreno": 173,
+      "cortes_entreno": [
+        "2025-04",
+        "2025-11"
+      ],
+      "estado": "ajustado",
+      "entrenamiento_sha256": "1bea50b647b995173145db2c99f78684bfd9eaf39cb5e0ece03c165044b3aba3",
+      "coeficientes": [
+        -0.09708914302125558,
+        -0.11967261356535419,
+        -0.012364092916876915,
+        -0.041016520435681623,
+        -0.004109421160787591,
+        0.009805896350662747
+      ],
+      "intercepto": 0.13845184736292124,
+      "media_escalado": [
+        8.390053494323757,
+        8.41785557723646,
+        -0.06399764137781201,
+        -0.08445404556463965,
+        0.49710982658959535,
+        0.4682080924855491
+      ],
+      "escala": [
+        2.021794491098486,
+        1.9960829051358475,
+        0.7130822529306778,
+        0.6930263462821248,
+        0.49999164682788233,
+        0.49898825098051414
+      ]
+    },
+    {
+      "periodo": "2026-04",
+      "metodo": "Gradient Boosting (log)",
+      "n_entreno": 173,
+      "cortes_entreno": [
+        "2025-04",
+        "2025-11"
+      ],
+      "estado": "ajustado",
+      "entrenamiento_sha256": "1bea50b647b995173145db2c99f78684bfd9eaf39cb5e0ece03c165044b3aba3",
+      "n_iter": 200
+    }
+  ],
+  "n_claves_comunes": 172,
+  "n_claves_comparacion_versiones": 172,
+  "ranking": [
+    {
+      "metodo": "Último observado",
+      "n": 172,
+      "n_cortes": 2,
+      "MAE": 456.34767441860464,
+      "WAPE_pct": 4.131114319506497,
+      "sesgo_pct": -1.6798286666338254,
+      "acierto_etiqueta_pct": 98.25581395348837,
+      "altos_reales": 61,
+      "altos_detectados": 60,
+      "n_total": 192,
+      "n_completas": 174,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "metodo": "Media histórica",
+      "n": 172,
+      "n_cortes": 2,
+      "MAE": 528.9182170542637,
+      "WAPE_pct": 4.788063449878368,
+      "sesgo_pct": -4.546128543252357,
+      "acierto_etiqueta_pct": 97.67441860465115,
+      "altos_reales": 61,
+      "altos_detectados": 59,
+      "n_total": 192,
+      "n_completas": 174,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "metodo": "Gradient Boosting (log)",
+      "n": 172,
+      "n_cortes": 2,
+      "MAE": 561.0130076335727,
+      "WAPE_pct": 5.078603440276399,
+      "sesgo_pct": 1.4121741544481512,
+      "acierto_etiqueta_pct": 98.25581395348837,
+      "altos_reales": 61,
+      "altos_detectados": 60,
+      "n_total": 192,
+      "n_completas": 174,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "metodo": "Ridge (log)",
+      "n": 172,
+      "n_cortes": 2,
+      "MAE": 705.3228899957004,
+      "WAPE_pct": 6.384977187511998,
+      "sesgo_pct": -1.974836864399409,
+      "acierto_etiqueta_pct": 98.25581395348837,
+      "altos_reales": 61,
+      "altos_detectados": 59,
+      "n_total": 192,
+      "n_completas": 174,
+      "cobertura_pct": 89.58333333333333
+    }
+  ],
+  "wape_por_corte": [
+    {
+      "periodo": "2025-11",
+      "metodo": "Ridge (log)",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 751.8712702730448,
+      "WAPE_pct": 6.881334679159653,
+      "sesgo_pct": -1.916458795511695,
+      "acierto_etiqueta_pct": 98.83720930232558,
+      "altos_reales": 31,
+      "altos_detectados": 30,
+      "n_total": 96,
+      "n_completas": 88,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2025-11",
+      "metodo": "Gradient Boosting (log)",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 807.5029961231896,
+      "WAPE_pct": 7.390491684473981,
+      "sesgo_pct": 2.4168902804547625,
+      "acierto_etiqueta_pct": 97.67441860465115,
+      "altos_reales": 31,
+      "altos_detectados": 30,
+      "n_total": 96,
+      "n_completas": 88,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2025-11",
+      "metodo": "Media histórica",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 458.3186046511629,
+      "WAPE_pct": 4.194659156406893,
+      "sesgo_pct": -4.194659156406893,
+      "acierto_etiqueta_pct": 97.67441860465115,
+      "altos_reales": 31,
+      "altos_detectados": 30,
+      "n_total": 96,
+      "n_completas": 88,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2025-11",
+      "metodo": "Último observado",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 404.0116279069767,
+      "WAPE_pct": 3.697626622826546,
+      "sesgo_pct": -1.1943722431423884,
+      "acierto_etiqueta_pct": 97.67441860465115,
+      "altos_reales": 31,
+      "altos_detectados": 30,
+      "n_total": 96,
+      "n_completas": 88,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2026-04",
+      "metodo": "Ridge (log)",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 658.774509718356,
+      "WAPE_pct": 5.899319237045109,
+      "sesgo_pct": -2.0319565286843364,
+      "acierto_etiqueta_pct": 97.67441860465115,
+      "altos_reales": 30,
+      "altos_detectados": 29,
+      "n_total": 96,
+      "n_completas": 86,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2026-04",
+      "metodo": "Gradient Boosting (log)",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 314.52301914395565,
+      "WAPE_pct": 2.816550534298465,
+      "sesgo_pct": 0.4291158088640769,
+      "acierto_etiqueta_pct": 98.83720930232558,
+      "altos_reales": 30,
+      "altos_detectados": 30,
+      "n_total": 96,
+      "n_completas": 86,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2026-04",
+      "metodo": "Media histórica",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 599.5178294573647,
+      "WAPE_pct": 5.36867624975565,
+      "sesgo_pct": -4.890021614152943,
+      "acierto_etiqueta_pct": 97.67441860465115,
+      "altos_reales": 30,
+      "altos_detectados": 29,
+      "n_total": 96,
+      "n_completas": 86,
+      "cobertura_pct": 89.58333333333333
+    },
+    {
+      "periodo": "2026-04",
+      "metodo": "Último observado",
+      "n": 86,
+      "n_cortes": 1,
+      "MAE": 508.6837209302326,
+      "WAPE_pct": 4.555257703790585,
+      "sesgo_pct": -2.1548205336674324,
+      "acierto_etiqueta_pct": 98.83720930232558,
+      "altos_reales": 30,
+      "altos_detectados": 30,
+      "n_total": 96,
+      "n_completas": 86,
+      "cobertura_pct": 89.58333333333333
+    }
+  ],
+  "fuentes_sha256": {
+    "Etapa_02/resultados/panel_demanda_bus_modelo.csv": "9885744697fecf1d5be90ab2909e00bbfffd95aaa1758372d5813a1120e3b33f",
+    "Etapa_02/resultados/panel_demanda_bus.csv": "b5c9909712bb417cf06b42a229110ad1f1ae8eb162d14cd9293fca254b878a2c",
+    "Etapa_03/resultados/hito_2/predicciones_modelos.csv": "eb8d4f339c6a343c7cb4d0c0705b3e6d49d061d7a7e5e6c3c39fcc3e99da3b68"
+  },
+  "versiones": {
+    "python": "3.14.10",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "unidad": "Suma sectorial de promedios Subidas laborales por corte y franja; no total diario fechado/mensual",
+  "limites": [
+    "Cuatro cortes discontinuos; solo uno/dos cortes objetivo para entrenar.",
+    "Evaluación retrospectiva no ciega; no prueba de mejora operativa.",
+    "Sin feriados, nuevos históricos ni predictores Etapas."
+  ]
+}
