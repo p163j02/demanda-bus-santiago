@@ -1,8 +1,8 @@
 # Etapa IV — Recomendaciones del profesor
 
-Este directorio contiene el **complemento diario de Etapas**, con las mismas seis comunas de Oriente y diez del Sur. La **continuidad predictiva principal con Subidas de Etapa III** está pendiente y detallada en el [plan](plan_recomendaciones_profesor.md), Fases 4 bis y 4 ter.
+Este directorio contiene el **complemento diario de Etapas** y la **continuidad predictiva principal con Subidas laborales**, con las mismas seis comunas de Oriente y diez del Sur. La Fase 4 bis del [plan](plan_recomendaciones_profesor.md) está ejecutada; los ajustes posteriores y la incorporación de nuevas fuentes siguen sujetos a sus controles de compatibilidad y temporalidad.
 
-**Ninguna etapa anterior se modifica.** Cualquier código de III (o helper de otra etapa) que se necesite adaptar se copiará primero a `Etapa_04` y se trabajará sobre esa copia, con salidas solo en IV. Las fuentes originales también se conservan. Esta reorganización no implementa ni entrena los modelos pendientes.
+**Ninguna etapa anterior se modifica.** Los scripts necesarios de III y los helpers de II se copiaron antes de adaptarlos. Las copias escriben solo en IV, sin imports de código de etapas anteriores ni ejecución de sus `main()`. Las fuentes originales se conservan.
 
 ## Qué está hecho y qué falta
 
@@ -14,13 +14,26 @@ Este directorio contiene el **complemento diario de Etapas**, con las mismas sei
 | Dummies | Calendario nacional Chile 2022–2026 con `holidays`; IR = cinco feriados obligatorios del comercio de Ley 19.973, RE = demás feriados del catálogo. No hay feriados observados en el panel. |
 | Demanda mensual | Agregados por mes de fecha con cobertura explícita. **No hay totales mensuales completos** ni extrapolación. |
 | Modelo diario complementario | OLS con las dummies identificables y validación temporal contra media histórica y último corte observado, sobre las mismas fechas diarias sectoriales. Los efectos IR/RE no son estimables. |
-| Modelado principal con Subidas | Pendiente: copiar/adaptar código de III en IV, reentrenar solo laborales los cuatro métodos y comparar con la versión anterior en las mismas claves. Después, evaluar ajustes, más históricos compatibles y predictores históricos de Etapas. |
+| Modelado principal con Subidas | Ejecutado: media histórica, último observado, Ridge y GB laborales; comparación con III sobre 172 claves idénticas, parámetros fijos y etiquetas con umbrales comunes. Gana Último observado. Diagnóstico de errores e inventario preliminar de 37 candidatos/fuentes locales; sin nuevos cortes integrados. |
 | Diagnóstico de medida | Abril de 2026 completo: BUS/BUS+ZP, registros/expansión y control contra el raw. No cambia automáticamente la definición de demanda. |
-| Reproducción | Resultados, figuras y [notebook reproducible](notebooks/etapa_iv_reproducible.ipynb). El póster queda fuera de este trabajo, a cargo del usuario. |
+| Reproducción | [Notebook diario](notebooks/etapa_iv_reproducible.ipynb) y [notebook principal de Subidas](notebooks/subidas_laborales_reproducible.ipynb), con 54 pruebas de IV. El póster queda fuera de este trabajo, a cargo del usuario. |
+
+## API y frontend
+
+La [demo web](web/README.md) permite explorar perfiles horarios, comparar III/IV, revisar WAPE por corte y comprobar cobertura. FastAPI sirve el frontend y la API desde las salidas de Subidas, sin entrenar ni escribir datos. Los dos pipelines científicos quedan separados y sus resultados no cambian.
+
+Desde la raíz:
+
+```bash
+uv run --with-requirements Etapa_04/web/requirements.txt \
+  python -B -m uvicorn Etapa_04.web.app:app --host 127.0.0.1 --port 8000
+```
+
+Abrir **http://127.0.0.1:8000**; API interactiva en `/docs`. Dependencias y pruebas web separadas: 13 pruebas de API y un smoke test de navegador escritorio/móvil. Es una evaluación retrospectiva local, no un servicio de pronóstico operativo. Ver [instrucciones y endpoints](web/README.md).
 
 ## Reproducir
 
-Los comandos siguientes reproducen **el complemento diario actual**, no el modelado principal pendiente. Desde la raíz, con `uv`:
+Los comandos siguientes reproducen **el complemento diario**. `pipeline_completo.py` no incorpora el entrenamiento de Subidas ni sobrescribe sus resultados. Desde la raíz, con `uv`:
 
 ```bash
 # Reutiliza explícitamente el panel raw incluido, lo audita y ejecuta fases 1–5.
@@ -63,7 +76,49 @@ Estas ejecuciones reescriben las salidas derivadas en `Etapa_04/datos/` y `Etapa
 
 El lector rechaza fechas compartidas entre miembros de un ZIP: antes de admitir archivos que particionan un mismo día hay que verificar que sus registros no se solapen.
 
-## Cobertura de la reproducción actual
+## Reproducir el modelado principal de Subidas
+
+Desde la raíz, por separado del pipeline diario:
+
+```bash
+uv run --with-requirements Etapa_04/requirements.txt \
+  python -B Etapa_04/codigo/subidas/base_reproducible.py
+uv run --with-requirements Etapa_04/requirements.txt \
+  python -B Etapa_04/codigo/subidas/comparacion_modelos.py
+uv run --with-requirements Etapa_04/requirements.txt \
+  python -B Etapa_04/codigo/subidas/diagnostico_errores.py
+
+# Notebook principal: ejecuta esos scripts, todas las pruebas y hashes antes/después.
+uv run --with-requirements Etapa_04/requirements.txt --with nbconvert --with ipykernel \
+  jupyter nbconvert --to notebook --execute \
+  --output subidas_laborales_ejecutado --output-dir tmp \
+  Etapa_04/notebooks/subidas_laborales_reproducible.ipynb
+```
+
+`-B` evita nuevas cachés de módulos. El notebook usa además `PYTHONDONTWRITEBYTECODE=1` y un hilo numérico, compara SHA-256 de archivos de I–III (excluye cachés del intérprete) y comprueba inventario/tamaño/mtime de fuentes. El modelado lee los dos paneles de II y las predicciones congeladas de III en solo lectura; no reconstruye libros ni ZIP.
+
+### Resultado laboral
+
+| Método | WAPE conjunto común | MAE | WAPE de III filtrada, mismas claves |
+|---|---:|---:|---:|
+| Último observado | 4,131 % | 456,348 | 4,131 % |
+| Media histórica | 4,788 % | 528,918 | 4,788 % |
+| Gradient Boosting (log) | 5,079 % | 561,013 | 4,377 % |
+| Ridge (log) | 6,385 % | 705,323 | 4,516 % |
+
+Se evalúan 172 claves comunes de 192 nominales (89,58 %), en noviembre de 2025 y abril de 2026. Hay 174 objetivos completos; dos carecen de historia. Oriente aporta 92 claves y Sur 80. Los modelos entrenan con 87 filas objetivo del corte 2025-04 para noviembre, y 173 de 2025-04 + 2025-11 para abril; los antecedentes de cada fila usan cortes anteriores a ella.
+
+Gana **Último observado** en el conjunto. GB gana abril de 2026 (2,817 %) pero no noviembre de 2025 (7,390 %). El empate práctico se fijó en 0,1 puntos porcentuales; Ridge no cumple esa tolerancia, por lo que no se elige por preferencia académica. El reentrenamiento laboral no mejora Ridge/GB respecto a III sobre estas claves. También cambiaron parámetros/escalado: no se atribuye esa diferencia exclusivamente al filtro.
+
+Ridge predice una corrección residual en logaritmos sobre la media histórica, con `StandardScaler` ajustado solo en entrenamiento y alpha fijo 10. GB conserva ese objetivo residual, con 200 iteraciones, aprendizaje 0,05, profundidad 3, hoja mínima 10, L2=1, semilla 0 y `early_stopping=False`. No hay división aleatoria ni tuning sobre prueba. Las dummies constantes de tipo de día se eliminaron. Las predicciones se revierten a la escala original y se validan finitas/no negativas.
+
+Los CSV principales guardan `WAPE_pct`, `sesgo_pct` y `cobertura_pct` en **porcentaje**, a diferencia del WAPE diario en proporción. `n_total` es el soporte nominal, `n_completas` los objetivos completos y `n` las filas evaluadas; las métricas comunes usan la intersección y mantienen la cobertura respecto al nominal. Las métricas sin soporte quedan vacías. Las etiquetas de III se recalculan con los mismos umbrales laborales anteriores usados por IV; son etiquetas de intensidad, no un clasificador nuevo.
+
+Las salidas están en `resultados/modelos/subidas/`: preparación y cobertura en `preparacion/`, predicciones, métricas individuales/comunes por corte/sector/franja y conjunto, comparación de ocho series (versiones III/IV por cuatro métodos), claves comunes y `seleccion.json`. Este último registra parámetros, variables, ajustes por corte, versiones, hashes, soporte, ganador numérico y elección académica. `copias.json`, `preservacion_antes.json` y `auditoria_ejecucion.json` documentan copia y conservación.
+
+`diagnostico/` conserva residuos, errores por sector y bandas 06:00–09:00, 16:00–20:00 y resto, además del inventario local con hashes. Ridge subestima Oriente (sesgo −4,66 %) y GB sobreestima Sur (+4,55 %). No se añadieron interacciones ni modelos sectoriales: falta más historia para una validación interna estable y otro corte independiente. Los 37 candidatos/fuentes inventariados no están certificados ni integrados. Etapas no se añade como predictor sin verificar compatibilidad y fecha real de publicación.
+
+## Cobertura de la reproducción diaria
 
 | Corte | Fechas raw | Fechas lun-vie usadas | Días lun-vie del mes | Cobertura de fechas |
 |---|---|---|---:|---:|
@@ -140,7 +195,8 @@ En `resultados/modelos/diario/modelo_dummies_validacion.csv`, WAPE y cobertura e
 ```text
 Etapa_04/
 ├── codigo/                  # fases diarias, auditoría, diagnóstico y pipeline
-│   └── tests/               # pruebas sintéticas
+│   ├── tests/               # pruebas diarias y de Subidas
+│   └── subidas/             # preparación, modelos y diagnóstico principal
 ├── datos/
 │   ├── paneles/             # raw, lun-vie y dummies
 │   ├── agregados/           # agregados mensuales observados
@@ -149,15 +205,17 @@ Etapa_04/
 │   ├── auditoria/           # inventario, integración, cobertura e impacto del filtro
 │   ├── diagnosticos/        # variantes BUS/ZP, control raw y cotejo con Subidas
 │   ├── modelos/diario/      # OLS y baselines diarios
+│   ├── modelos/subidas/     # cuatro métodos laborales y comparación con III
 │   └── figuras/             # PNG del complemento diario
 ├── notebooks/
+├── web/                     # API FastAPI, frontend local y sus pruebas
 ├── recomendaciones/         # capturas originales del profesor
 ├── requirements.txt
 ├── plan_recomendaciones_profesor.md
 └── README.md
 ```
 
-El plan reserva `codigo/subidas/` para futuras copias adaptadas de III y `resultados/modelos/subidas/` para sus resultados; **esas carpetas aún no existen**. Se conservaron los nombres y ubicación de los módulos actuales para no cambiar sus imports. Las rutas anteriores de datos/resultados y de pruebas fueron sustituidas por las siguientes; los scripts y el notebook ya usan esta estructura.
+`codigo/subidas/` contiene las copias adaptadas y `resultados/modelos/subidas/` sus resultados, separados del complemento diario. Se conservaron los nombres y ubicación de los módulos actuales para no cambiar sus imports. Las rutas anteriores de datos/resultados y de pruebas fueron sustituidas por las siguientes; los scripts y el notebook ya usan esta estructura.
 
 ## Archivos principales
 
@@ -183,7 +241,7 @@ El plan reserva `codigo/subidas/` para futuras copias adaptadas de III y `result
 
 En el complemento de Etapas se trabajó con fechas individuales, filtro real lun-vie, calendario legal y cobertura de cada mes. Esto no sustituye el objetivo principal de promedios laborales de Subidas. La muestra no permite medir efectos de feriados ni demanda mensual real. Esos límites son parte del resultado, no evidencia de efectos nulos.
 
-**Siguiente trabajo de modelado:** Fase 4 bis del plan, con Subidas, copias de código en IV y evaluación laboral justa; luego diagnóstico de errores, historia adicional compatible y ablación con/sin predictores históricos de Etapas (4 ter). Ridge/GB no están implementados en IV; el ganador se determinará por métricas, no por preferencia académica.
+**Siguiente trabajo de modelado:** auditar la estructura, unidad, cobertura y revisiones de los históricos locales de Subidas inventariados, integrar solo los compatibles y reservar otro corte de evaluación. El diagnóstico de 4.11 está hecho; nuevos ajustes y la ablación con Etapas siguen pendientes. La Fase 4 bis está cerrada con Último observado como ganador.
 
 **Pendientes del complemento diario:** certificar los otros cuatro cortes preservados, contrastar la definición BUS+ZP sin expansión en más cortes y conseguir días feriados y meses completos. Las filas dañadas de la fuente histórica no se reconstruyeron; el reporte permite cuantificar la exclusión, no conocer su demanda perdida. Después se podrán completar 2.6, 3.3, 4.2–4.3 del plan. El póster/presentación (5.2) queda fuera del alcance del asistente, a cargo del usuario.
 

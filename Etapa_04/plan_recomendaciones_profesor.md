@@ -2,22 +2,22 @@
 
 ## 1. Alcance y regla de conservación
 
-Este documento deja el trabajo pendiente para que lo implemente el usuario o un compañero. **La reorganización de archivos y el complemento diario están hechos; el reentrenamiento principal con Subidas, Ridge y Gradient Boosting no está implementado.**
+El complemento diario y la **Fase 4 bis de Subidas laborales están implementados y ejecutados**. Se completaron también el diagnóstico de errores y un inventario local preliminar de históricos. Los puntos que necesitan certificar nuevas fuentes, fechas de publicación, feriados o meses completos siguen pendientes.
 
 **No modificar ninguna etapa anterior.** Etapas I, II y III, sus datos, código, pruebas, notebooks y resultados quedan intactos. Las fuentes originales de `Datos/Fuentes/` tampoco se sobrescriben.
 
 Si se necesita adaptar un archivo de Etapa III —o un helper de otra etapa—, **primero copiarlo a `Etapa_04` y trabajar únicamente sobre la copia**:
 
-- Código de continuidad predictiva: `Etapa_04/codigo/subidas/` (carpeta futura).
+- Código de continuidad predictiva: `Etapa_04/codigo/subidas/`.
 - Pruebas adaptadas: `Etapa_04/codigo/tests/`.
 - Paneles nuevos o copias de trabajo: `Etapa_04/datos/paneles/`.
-- Resultados nuevos: `Etapa_04/resultados/modelos/subidas/` (carpeta futura).
+- Resultados nuevos: `Etapa_04/resultados/modelos/subidas/`.
 - Registrar en la auditoría el archivo de origen, su SHA-256, la copia de destino y los cambios realizados.
 - Revisar en las copias **todos** los `ROOT`, `ENTRADA`, `SALIDA`, imports y rutas de las pruebas. Al agregar un nivel de carpeta, cambia el cálculo de `Path(__file__).resolve().parents[...]`. Ninguna salida debe apuntar a etapas anteriores.
 - No ejecutar los `main()` de Etapas II/III para producir salidas nuevas. Los CSV anteriores pueden consultarse en solo lectura; si deben transformarse, generar otro archivo en IV. No generar cachés ni otros archivos en carpetas anteriores durante la validación.
 - No duplicar ni extraer ZIP/XLSX enormes para este reentrenamiento: reutilizar primero los paneles auditados. Copiar código no significa copiar métricas antiguas como resultados nuevos.
 
-No se copiaron todavía los scripts de III porque esta entrega **documenta su adaptación futura**, no la implementa. El póster y la presentación quedan a cargo del usuario.
+Se copiaron y adaptaron los dos scripts principales de III, sus pruebas y los dos helpers de II. `resultados/modelos/subidas/copias.json` registra origen, SHA-256 y destino; la auditoría de ejecución registra los cambios y la preservación. Los helpers de IV conservan solo lo necesario, sin sus antiguos `main()`. El póster y la presentación quedan a cargo del usuario.
 
 ## 2. Recomendaciones y decisión metodológica vigente
 
@@ -64,9 +64,9 @@ Punto de entrada recomendado: `Etapa_02/resultados/panel_demanda_bus_modelo.csv`
 - El panel de modelado de II contiene ceros de relleno con `relleno_cero`. Conservar y auditar esa marca; no reinterpretarlos como ceros observados ni trasladar esa regla al panel diario de IV. Mantener la evaluación sobre objetivos de cobertura completa.
 - Cuatro cortes no forman una serie temporal continua. Más filas horarias no equivalen a más cortes independientes.
 
-### Código que se podrá copiar/adaptar, no modificar en origen
+### Código copiado/adaptado, conservado en origen
 
-| Referencia en solo lectura | Uso de la futura copia en IV |
+| Referencia en solo lectura | Uso de la copia en IV |
 |---|---|
 | `Etapa_03/codigo/base_reproducible.py` | Validación, perfil sectorial, baselines históricos y cobertura; adaptar al filtro laboral. |
 | `Etapa_03/codigo/comparacion_modelos.py` | Ridge, `HistGradientBoostingRegressor`, corrección de baselines en logaritmos y origen móvil. |
@@ -75,7 +75,7 @@ Punto de entrada recomendado: `Etapa_02/resultados/panel_demanda_bus_modelo.csv`
 | `Etapa_03/resultados/hito_2/predicciones_modelos.csv` y `Etapa_03/resultados/hito_2/metricas_por_tipo_dia.csv` | Referencia congelada para comparar predicciones antiguas filtradas a laborales. |
 | `Etapa_04/codigo/tests/` | Mantener todas las pruebas del complemento diario. |
 
-### Qué muestran las métricas anteriores, no el futuro reentrenamiento
+### Métricas anteriores de III (referencia congelada)
 
 En III ganó la media histórica por WAPE conjunto de 2025-11 + 2026-04, considerando **todos los tipos de día**:
 
@@ -130,7 +130,7 @@ El modo predeterminado es estricto. La integración histórica usa cuarentena ex
 - [x] **1.2** Documentar filas descartadas y distribución de fechas.
 - [x] **1.3** Publicar el impacto antes/después en `resultados/auditoria/impacto_filtro_lun_vie.csv`.
 
-El reentrenamiento laboral de **Subidas** es una tarea distinta, pendiente en 4 bis.
+El reentrenamiento laboral de **Subidas** es una tarea distinta, completada en 4 bis.
 
 ### Fase 2: dummies de feriados (R2)
 
@@ -159,25 +159,38 @@ Ponderar promedios de Subidas por días del mes sería una estimación bajo supu
 
 WAPE/cobertura diarios están en **proporción**. `pred_ultimo_corte` es la media diaria sectorial del corte inmediatamente anterior, no último día. No mezclar métricas individuales con comunes ni ajuste dentro de muestra con pronóstico. El perfil horario exige comunas/fechas normales completas y conserva 48 franjas con huecos vacíos.
 
-## 5. Fase 4 bis: continuidad con Subidas y reentrenamiento laboral (pendiente)
+## 5. Fase 4 bis: continuidad con Subidas y reentrenamiento laboral (completada)
 
-**Primera implementación futura:** conservar el objetivo de III y comparar cuatro métodos. No necesita nuevos feriados ni volver a extraer ZIP diarios.
+Se conserva el objetivo de III y se comparan cuatro métodos, sin releer ZIP diarios. Las reglas siguientes se aplicaron en las copias de IV. Ridge usa `StandardScaler` y alpha fijo 10; GB usa 200 iteraciones, aprendizaje 0,05, profundidad 3, hoja mínima 10, regularización L2=1, semilla 0 y sin parada temprana. `scikit-learn==1.9.1` se verificó en el entorno de IV.
 
-- [ ] **4.5 Copias, entrada y filtro.** Copiar los archivos necesarios de III y helpers que se deban adaptar a las carpetas indicadas en §1. Redirigir salidas/imports/rutas antes de ejecutar. Validar los dos paneles de II y producir en IV un panel laboral, por ejemplo `datos/paneles/panel_subidas_laboral.csv`, con sus marcas de cobertura. Filtrar laborales **antes** de construir ejemplos de entrenamiento, baselines y umbrales. Mantener claves, medida y 16 comunas, sin rellenar ausencias nuevas ni alterar II/III. Revisar las aserciones heredadas de tres tipos de día y sus fixtures.
-- [ ] **4.6 Variables y antecedentes.** Empezar con las variables de III compatibles con el objetivo: media histórica y último observado anteriores, hora seno/coseno, mes/temporada y sector. Al quedar solo `LABORAL`, quitar dummies constantes de tipo de día. Mantener inicialmente el esquema conjunto con indicador de sector; no dividir modelos sin una razón del diagnóstico. Para cada fila, incluso de entrenamiento, calcular antecedentes usando cortes estrictamente anteriores a **su propio corte**. Nunca incorporar datos del corte objetivo a media/último/umbrales ni fingir fechas individuales de sus promedios. Conservar las transformaciones en logaritmos y revertirlas antes de medir errores; validar finitud y no negatividad.
-- [ ] **4.7 Cuatro métodos y parámetros.** Reentrenar media histórica, último observado, Ridge y `HistGradientBoostingRegressor` exclusivamente con ejemplos laborales. Usar regularización y árboles conservadores; fijar semilla y parámetros. Codificación/escalado se ajustan solo dentro del entrenamiento. No copiar automáticamente el ajuste de `RidgeCV` de III: elegir alpha con validación por cortes completos dentro del entrenamiento o fijarlo de antemano si no hay cortes suficientes. Lo mismo para GB. Agregar únicamente una versión compatible y fijada de `scikit-learn` a `Etapa_04/requirements.txt`; III usa 1.7.2, pero eso no certifica compatibilidad con el entorno actual de IV.
-- [ ] **4.8 Evaluación y comparación justa.** Mantener origen móvil: prueba 2025-11 con objetivos de entrenamiento 2025-04; prueba 2026-04 con objetivos 2025-04 y 2025-11, cuyos predictores ya usan historia anterior. No dividir aleatoriamente franjas/días ni tratar todas las filas como cortes independientes. Publicar MAE, WAPE, sesgo, número de filas/cortes y cobertura por sector, franja, corte y conjunto. Comparar los cuatro métodos individualmente y sobre intersección común de claves completas; sin soporte, métricas vacías. Comparar además predicciones antiguas de III filtradas a `LABORAL` contra las nuevas sobre **exactamente las mismas claves**; recalcular métricas de ambos lados allí. Documentar si WAPE se guarda como proporción o porcentaje: III usa `WAPE_pct`, IV diario usa proporción. No cruzarlos sin conversión ni comparar diferentes objetivos.
-- [ ] **4.9 Pruebas y etiquetas.** Adaptar y mantener pruebas: cambiar objetivos del corte evaluado o futuros no altera sus predicciones ni parámetros; primer corte sin historia no inventa pronóstico; la media/último de una fila no usa su propio corte; cuatro modelos comparten claves comunes; filas incompletas no se convierten en observadas; solo hay laborales en entrenamiento y prueba. Si se conservan etiquetas Bajo/Medio/Alto, recalcular umbrales con antecedentes laborales positivos, sin fuga, y usar idénticos umbrales para comparar versiones. No presentar etiquetas históricas distintas como una comparación justa ni llamarlo un clasificador nuevo. Verificar hashes de etapas anteriores antes/después y ejecutar todas las pruebas de IV.
-- [ ] **4.10 Entrega y selección.** Trabajar sobre las copias `codigo/subidas/base_reproducible.py` y `codigo/subidas/comparacion_modelos.py`, con pruebas en `codigo/tests/`. Guardar predicciones, métricas individuales/comunes, comparación anterior/nueva, cobertura y auditoría en `resultados/modelos/subidas/`; separar preparación/baselines y comparación si ambos scripts generan archivos de igual nombre. `seleccion.json` debe registrar variables, parámetros, versiones, fuentes/hash, cortes, soporte y criterio. Fijar criterio y tolerancia de empate **antes** de evaluar: WAPE conjunto común como principal, MAE/sesgo/estabilidad como contexto. Si se prefiere Ridge por empate práctico o encargo académico, declararlo por separado del ganador numérico. No forzar que gane GB. Documentar comandos desde la raíz, añadir la reproducción del modelado principal al notebook o a un notebook propio de IV y aclarar que `pipeline_completo.py` sigue ejecutando el complemento diario. No incorporar entrenamiento pendiente a ese pipeline silenciosamente ni sobrescribir sus resultados OLS.
+Resultado sobre **172 claves comunes de 192 nominales** (89,58 %), en 2025-11 y 2026-04:
 
-**Criterio de cierre de 4 bis:** cuatro métodos reentrenados con laborales; referencia anterior comparada sobre las mismas filas; parámetros/tuning sin fuga; cobertura y ganador transparentes; reproducción documentada; pruebas aprobadas; ninguna escritura en etapas anteriores. No declarar mejora antes de obtener esas salidas.
+| Método IV laboral | WAPE_pct | MAE | WAPE_pct III filtrada, mismas claves |
+|---|---:|---:|---:|
+| Último observado | 4,131 | 456,348 | 4,131 |
+| Media histórica | 4,788 | 528,918 | 4,788 |
+| Gradient Boosting (log) | 5,079 | 561,013 | 4,377 |
+| Ridge (log) | 6,385 | 705,323 | 4,516 |
+
+El ganador numérico y la selección vigente son **Último observado**. La tolerancia de empate se fijó en 0,1 puntos porcentuales de WAPE antes de ejecutar; Ridge no entra en ese empate. GB gana abril de 2026 (2,817 %) pero no noviembre de 2025 (7,390 %). No se demostró una mejora por reentrenar solo laborales. También cambiaron regularización/escalado respecto a III: la comparación no aísla causalmente el efecto del filtro.
+
+Los modelos entrenan con 87 filas objetivo de 2025-04 para 2025-11, y 173 filas de 2025-04 + 2025-11 para 2026-04. Cada fila construye historia anterior a su propio corte. El primer corte queda sin predicciones ni umbrales. Las etiquetas de ambas versiones se recalculan con umbrales laborales idénticos y se usan solo para interpretar intensidad.
+
+- [x] **4.5 Copias, entrada y filtro.** Copiar los archivos necesarios de III y helpers que se deban adaptar a las carpetas indicadas en §1. Redirigir salidas/imports/rutas antes de ejecutar. Validar los dos paneles de II y producir en IV un panel laboral, por ejemplo `datos/paneles/panel_subidas_laboral.csv`, con sus marcas de cobertura. Filtrar laborales **antes** de construir ejemplos de entrenamiento, baselines y umbrales. Mantener claves, medida y 16 comunas, sin rellenar ausencias nuevas ni alterar II/III. Revisar las aserciones heredadas de tres tipos de día y sus fixtures.
+- [x] **4.6 Variables y antecedentes.** Empezar con las variables de III compatibles con el objetivo: media histórica y último observado anteriores, hora seno/coseno, mes/temporada y sector. Al quedar solo `LABORAL`, quitar dummies constantes de tipo de día. Mantener inicialmente el esquema conjunto con indicador de sector; no dividir modelos sin una razón del diagnóstico. Para cada fila, incluso de entrenamiento, calcular antecedentes usando cortes estrictamente anteriores a **su propio corte**. Nunca incorporar datos del corte objetivo a media/último/umbrales ni fingir fechas individuales de sus promedios. Conservar las transformaciones en logaritmos y revertirlas antes de medir errores; validar finitud y no negatividad.
+- [x] **4.7 Cuatro métodos y parámetros.** Reentrenar media histórica, último observado, Ridge y `HistGradientBoostingRegressor` exclusivamente con ejemplos laborales. Usar regularización y árboles conservadores; fijar semilla y parámetros. Codificación/escalado se ajustan solo dentro del entrenamiento. No copiar automáticamente el ajuste de `RidgeCV` de III: elegir alpha con validación por cortes completos dentro del entrenamiento o fijarlo de antemano si no hay cortes suficientes. Lo mismo para GB. Agregar únicamente una versión compatible y fijada de `scikit-learn` a `Etapa_04/requirements.txt`; III usa 1.7.2, pero eso no certifica compatibilidad con el entorno actual de IV.
+- [x] **4.8 Evaluación y comparación justa.** Mantener origen móvil: prueba 2025-11 con objetivos de entrenamiento 2025-04; prueba 2026-04 con objetivos 2025-04 y 2025-11, cuyos predictores ya usan historia anterior. No dividir aleatoriamente franjas/días ni tratar todas las filas como cortes independientes. Publicar MAE, WAPE, sesgo, número de filas/cortes y cobertura por sector, franja, corte y conjunto. Comparar los cuatro métodos individualmente y sobre intersección común de claves completas; sin soporte, métricas vacías. Comparar además predicciones antiguas de III filtradas a `LABORAL` contra las nuevas sobre **exactamente las mismas claves**; recalcular métricas de ambos lados allí. Documentar si WAPE se guarda como proporción o porcentaje: III usa `WAPE_pct`, IV diario usa proporción. No cruzarlos sin conversión ni comparar diferentes objetivos.
+- [x] **4.9 Pruebas y etiquetas.** Adaptar y mantener pruebas: cambiar objetivos del corte evaluado o futuros no altera sus predicciones ni parámetros; primer corte sin historia no inventa pronóstico; la media/último de una fila no usa su propio corte; cuatro modelos comparten claves comunes; filas incompletas no se convierten en observadas; solo hay laborales en entrenamiento y prueba. Si se conservan etiquetas Bajo/Medio/Alto, recalcular umbrales con antecedentes laborales positivos, sin fuga, y usar idénticos umbrales para comparar versiones. No presentar etiquetas históricas distintas como una comparación justa ni llamarlo un clasificador nuevo. Verificar hashes de etapas anteriores antes/después y ejecutar todas las pruebas de IV.
+- [x] **4.10 Entrega y selección.** Trabajar sobre las copias `codigo/subidas/base_reproducible.py` y `codigo/subidas/comparacion_modelos.py`, con pruebas en `codigo/tests/`. Guardar predicciones, métricas individuales/comunes, comparación anterior/nueva, cobertura y auditoría en `resultados/modelos/subidas/`; separar preparación/baselines y comparación si ambos scripts generan archivos de igual nombre. `seleccion.json` debe registrar variables, parámetros, versiones, fuentes/hash, cortes, soporte y criterio. Fijar criterio y tolerancia de empate **antes** de evaluar: WAPE conjunto común como principal, MAE/sesgo/estabilidad como contexto. Si se prefiere Ridge por empate práctico o encargo académico, declararlo por separado del ganador numérico. No forzar que gane GB. Documentar comandos desde la raíz, añadir la reproducción del modelado principal al notebook o a un notebook propio de IV y aclarar que `pipeline_completo.py` sigue ejecutando el complemento diario. No incorporar entrenamiento pendiente a ese pipeline silenciosamente ni sobrescribir sus resultados OLS.
+
+**Cierre de 4 bis:** cuatro métodos laborales ejecutados; referencia anterior comparada sobre las mismas 172 claves; parámetros fijos sin fuga; cobertura y ganador publicados; notebook propio y comandos documentados; 54 pruebas de IV aprobadas. La comparación por versiones conserva el mismo denominador nominal y rechaza claves antiguas fuera de la rejilla. `n_total` cuenta claves nominales, `n_completas` objetivos completos y `n` filas evaluadas; los errores comunes se calculan solo sobre la intersección. La auditoría de ejecución verifica hashes de I–III antes/después.
 
 ## 6. Fase 4 ter: mejoras posteriores, en este orden (pendiente)
 
-Primero ejecutar 4 bis sin variables nuevas para aislar el efecto del filtro/reentrenamiento. Después probar cambios de uno en uno bajo el mismo protocolo, sin optimizar repetidamente sobre el resultado de abril de 2026.
+4 bis se ejecutó sin variables nuevas. Los siguientes experimentos deberán cambiar una cosa por vez bajo el mismo protocolo, sin optimizar repetidamente sobre abril de 2026. No se retocó el experimento cerrado.
 
-- [ ] **4.11 Diagnóstico de errores y ajustes justificados.** Examinar residuos/sesgo por sector, franja, punta/valle y corte. Probar interacciones hora × sector o temporada × perfil si el diagnóstico lo justifica; revisar regularización, profundidad, hojas y aprendizaje con validación temporal interna. Contrastar un modelo conjunto con uno por sector solo si la historia lo permite. Registrar qué cambio aporta mejora estable frente a baselines, no solo una mejor cifra en un corte.
-- [ ] **4.12 Más históricos compatibles de Subidas.** Inventariar los libros locales y, si hace falta, consultar el portal DTPM; auditar estructura, modo, comunas, franjas, tipo de día, unidad y revisiones de versión antes de integrarlos. No asumir que todos los históricos son compatibles ni que los nueve ZIP actuales agotan publicaciones. Abril 2024 no tiene referencia válida en el panel actual: el enlace revisado entregaba abril 2025. Integrar nuevos cortes solo en IV, con procedencia/cobertura, y conservar un experimento sobre los mismos objetivos de evaluación para medir el aporte de más historia. Más cortes pueden ayudar, no garantizan mejora.
+- [ ] **4.11 Diagnóstico de errores y ajustes justificados.** Diagnóstico completado en `resultados/modelos/subidas/diagnostico/`: residuos por clave y métricas por sector, corte y bandas 06:00–09:00, 16:00–20:00 y resto. Ridge subestima Oriente (sesgo −4,66 %) y GB sobreestima Sur (+4,55 %). No se añadieron interacciones ni se volvió a ajustar: solo hay uno/dos cortes objetivo de entrenamiento y falta una evaluación independiente. La parte de nuevos ajustes queda pendiente. Examinar residuos/sesgo por sector, franja, punta/valle y corte. Probar interacciones hora × sector o temporada × perfil si el diagnóstico lo justifica; revisar regularización, profundidad, hojas y aprendizaje con validación temporal interna. Contrastar un modelo conjunto con uno por sector solo si la historia lo permite. Registrar qué cambio aporta mejora estable frente a baselines, no solo una mejor cifra en un corte.
+- [ ] **4.12 Más históricos compatibles de Subidas.** Inventario local preliminar completado: 37 candidatos/fuentes, con ruta, tamaño y SHA-256 en `diagnostico/inventario_subidas.csv`. No se extrajeron archivos ni se certificó estructura/unidad/disponibilidad; no hay cortes nuevos integrados. Revisar primero candidatos de 2023 y la revisión de abril de 2025, sin asumir que son fuentes independientes. Inventariar los libros locales y, si hace falta, consultar el portal DTPM; auditar estructura, modo, comunas, franjas, tipo de día, unidad y revisiones de versión antes de integrarlos. No asumir que todos los históricos son compatibles ni que los nueve ZIP actuales agotan publicaciones. Abril 2024 no tiene referencia válida en el panel actual: el enlace revisado entregaba abril 2025. Integrar nuevos cortes solo en IV, con procedencia/cobertura, y conservar un experimento sobre los mismos objetivos de evaluación para medir el aporte de más historia. Más cortes pueden ayudar, no garantizan mejora.
 - [ ] **4.13 Etapas como predictor histórico: ablación con/sin.** Mantener Subidas como objetivo. Antes de combinar, comprobar medida, cobertura, sectores/franjas y **fecha real de publicación/disponibilidad** de Etapas. Probar solo información de cortes anteriores realmente disponible en el momento del pronóstico: nivel/tendencia de actividad o perfil horario histórico, según compatibilidad. No concatenar Subidas y BUS expandido como una sola demanda; no sustituir el objetivo por la variante más cercana ni usar Etapas del corte pronosticado si se publica después. Comparar el **mismo modelo**, mismos cortes y claves comunes, con y sin esos predictores; reportar cobertura perdida y si aportan mejora consistente. Las ausencias de predictores no se rellenan con cero; cualquier tratamiento futuro se aprende solo en entrenamiento y se documenta.
 
 No usar ZIP de Viajes como reemplazo automático: miden otra unidad. Para feriados y mensual, buscar observaciones reales de esas fechas y meses completos en una línea complementaria, no solucionar la carencia cambiando modelo.
@@ -190,7 +203,9 @@ No usar ZIP de Viajes como reemplazo automático: miden otra unidad. Para feriad
 - [x] **5.4** Notebook reproducible del complemento diario y pruebas; por defecto reutiliza el raw ampliado.
 - [x] **5.5** Reorganizar archivos actuales en subcarpetas, actualizar rutas/documentación y dejar este plan de continuidad sin modificar etapas anteriores.
 
-## 8. Organización vigente y carpetas futuras
+**Entrega adicional solicitada después del modelado:** API y frontend de evaluación retrospectiva en [`web/`](web/README.md), con perfiles horarios III/IV, métricas sobre claves comunes, cobertura y estabilidad entre cortes. Implementados y probados sin entrenamiento ni escritura de datos. No sustituyen el póster/presentación de 5.2 ni cierran los pendientes de nuevas fuentes o evaluación independiente.
+
+## 8. Organización vigente
 
 Rutas relativas a `Etapa_04/`:
 
@@ -206,9 +221,9 @@ Etapa_04/
 │   ├── integrar_historicos.py
 │   ├── pipeline_completo.py          # complemento diario actual
 │   ├── tests/                        # pruebas actuales y futuras
-│   └── subidas/                      # FUTURO: copias adaptadas de III
+│   └── subidas/                      # copias adaptadas de III y diagnóstico
 ├── datos/
-│   ├── paneles/                      # raw, lun-vie, dummies; futuro panel Subidas
+│   ├── paneles/                      # raw, lun-vie, dummies y panel Subidas laboral
 │   ├── agregados/                    # demanda mensual observada y cobertura
 │   └── calendario/                   # feriados_chile.csv
 ├── resultados/
@@ -216,21 +231,22 @@ Etapa_04/
 │   ├── diagnosticos/                 # BUS/ZP, control raw y cotejo con Subidas
 │   ├── modelos/
 │   │   ├── diario/                   # OLS y baselines diarios vigentes
-│   │   └── subidas/                  # FUTURO: cuatro modelos y comparación con III
+│   │   └── subidas/                  # preparación, cuatro modelos, comparación y diagnóstico
 │   └── figuras/                      # cuatro PNG diarios
 ├── notebooks/
-│   └── etapa_iv_reproducible.ipynb    # complemento diario; principal pendiente
+│   ├── etapa_iv_reproducible.ipynb    # complemento diario
+│   └── subidas_laborales_reproducible.ipynb # principal laboral
 └── recomendaciones/
     ├── recomendaciones.jpeg
     └── modelo_tablas.jpeg
 ```
 
-Las carpetas marcadas **FUTURO** no existen todavía. Los módulos productivos actuales conservan sus nombres y ubicación en `codigo/` para no cambiar su mecanismo de imports; las pruebas se separaron en `codigo/tests/`. Los comandos vigentes están en [README.md](README.md).
+Las carpetas de Subidas ya contienen código y resultados. Los módulos productivos actuales conservan sus nombres y ubicación en `codigo/` para no cambiar su mecanismo de imports; las pruebas se separaron en `codigo/tests/`. Los comandos vigentes están en [README.md](README.md).
 
 ## 9. Prioridad, riesgos y decisiones que no deben ocultarse
 
-1. **Siguiente tarea: 4 bis** sobre Subidas, preservando II/III. No esperar nuevos feriados para el experimento laboral.
-2. Evaluar errores/regularización de 4.11; después más históricos de Subidas compatibles (4.12).
+1. **4 bis cerrada:** conservar el experimento laboral y su ranking, sin forzar Ridge/GB.
+2. Continuar 4.12 con auditoría estructural de los candidatos locales; usar más historia compatible y otro corte independiente para justificar los ajustes pendientes de 4.11.
 3. Solo con compatibilidad/disponibilidad verificadas, hacer ablación histórica de Etapas (4.13).
 4. En paralelo, certificar fuentes pendientes y buscar feriados/meses completos para 0.5, 2.6, 3.3, 4.2–4.3. No sustituir el objetivo predictivo principal para resolver esos límites.
 
@@ -245,4 +261,4 @@ Las carpetas marcadas **FUTURO** no existen todavía. Los módulos productivos a
 | Repetir pruebas sobre abril 2026 | Evaluación retrospectiva, no ciega; reservar otro corte futuro si se busca una prueba final independiente. |
 | Adaptaciones que escriban en III/II | Copiar antes de editar; redirigir rutas/imports; verificar hashes de las etapas anteriores al cerrar. |
 
-No se consultó nuevamente el portal para este plan ni se certificó compatibilidad de históricos adicionales o aporte de Etapas. No hay mejora demostrada por la ampliación propuesta. No usar estos resultados como certificación de pasajeros reales ni para decisiones operativas de flota/frecuencias.
+No se consultó nuevamente el portal ni se certificó compatibilidad de históricos adicionales o aporte de Etapas. El reentrenamiento laboral no mejoró Ridge/GB frente a III en las mismas claves; Último observado ganó el conjunto. No usar estos resultados como certificación de pasajeros reales ni para decisiones operativas de flota/frecuencias.

@@ -1,0 +1,769 @@
+periodo,sector,tipo_dia,media_hora,metodo,observado,prediccion,etiqueta_real,etiqueta_predicha,cobertura_completa,n_antecedentes,ultimo_antecedente,q1,q2
+2024-11,Oriente,LABORAL,00:00,Media histórica,435.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,00:00,Último observado,435.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,00:30,Media histórica,247.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,00:30,Último observado,247.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,01:00,Media histórica,133.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,01:00,Último observado,133.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,01:30,Media histórica,43.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,01:30,Último observado,43.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,02:00,Media histórica,36.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,02:00,Último observado,36.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,02:30,Media histórica,15.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,02:30,Último observado,15.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,03:00,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Oriente,LABORAL,03:00,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Oriente,LABORAL,03:30,Media histórica,6.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,03:30,Último observado,6.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,04:00,Media histórica,17.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,04:00,Último observado,17.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,04:30,Media histórica,24.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,04:30,Último observado,24.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,05:00,Media histórica,149.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,05:00,Último observado,149.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,05:30,Media histórica,1219.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,05:30,Último observado,1219.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,06:00,Media histórica,4624.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,06:00,Último observado,4624.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,06:30,Media histórica,13653.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,06:30,Último observado,13653.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,07:00,Media histórica,22920.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,07:00,Último observado,22920.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,07:30,Media histórica,25621.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,07:30,Último observado,25621.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,08:00,Media histórica,28533.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,08:00,Último observado,28533.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,08:30,Media histórica,25380.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,08:30,Último observado,25380.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,09:00,Media histórica,20893.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,09:00,Último observado,20893.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,09:30,Media histórica,17062.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,09:30,Último observado,17062.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,10:00,Media histórica,14501.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,10:00,Último observado,14501.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,10:30,Media histórica,12857.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,10:30,Último observado,12857.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,11:00,Media histórica,12447.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,11:00,Último observado,12447.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,11:30,Media histórica,12453.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,11:30,Último observado,12453.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,12:00,Media histórica,13086.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,12:00,Último observado,13086.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,12:30,Media histórica,13641.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,12:30,Último observado,13641.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,13:00,Media histórica,15616.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,13:00,Último observado,15616.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,13:30,Media histórica,15692.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,13:30,Último observado,15692.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,14:00,Media histórica,16141.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,14:00,Último observado,16141.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,14:30,Media histórica,15389.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,14:30,Último observado,15389.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,15:00,Media histórica,16329.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,15:00,Último observado,16329.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,15:30,Media histórica,17231.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,15:30,Último observado,17231.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,16:00,Media histórica,19614.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,16:00,Último observado,19614.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,16:30,Media histórica,21203.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,16:30,Último observado,21203.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,17:00,Media histórica,25328.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,17:00,Último observado,25328.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,17:30,Media histórica,25760.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,17:30,Último observado,25760.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,18:00,Media histórica,28645.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,18:00,Último observado,28645.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,18:30,Media histórica,24148.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,18:30,Último observado,24148.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,19:00,Media histórica,21293.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,19:00,Último observado,21293.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,19:30,Media histórica,15647.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,19:30,Último observado,15647.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,20:00,Media histórica,14557.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,20:00,Último observado,14557.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,20:30,Media histórica,10805.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,20:30,Último observado,10805.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,21:00,Media histórica,8695.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,21:00,Último observado,8695.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,21:30,Media histórica,6162.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,21:30,Último observado,6162.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,22:00,Media histórica,5050.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,22:00,Último observado,5050.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,22:30,Media histórica,2614.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,22:30,Último observado,2614.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,23:00,Media histórica,1912.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,23:00,Último observado,1912.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,23:30,Media histórica,1284.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Oriente,LABORAL,23:30,Último observado,1284.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,00:00,Media histórica,3.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,00:00,Último observado,3.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,00:30,Media histórica,2.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,00:30,Último observado,2.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,01:00,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,01:00,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,01:30,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,01:30,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,02:00,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,02:00,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,02:30,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,02:30,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,03:00,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,03:00,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,03:30,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,03:30,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,04:00,Media histórica,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,04:00,Último observado,,,Sin umbrales,Sin historial,False,0,,,
+2024-11,Sur,LABORAL,04:30,Media histórica,149.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,04:30,Último observado,149.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,05:00,Media histórica,1017.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,05:00,Último observado,1017.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,05:30,Media histórica,5471.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,05:30,Último observado,5471.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,06:00,Media histórica,10186.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,06:00,Último observado,10186.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,06:30,Media histórica,15165.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,06:30,Último observado,15165.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,07:00,Media histórica,18728.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,07:00,Último observado,18728.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,07:30,Media histórica,18609.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,07:30,Último observado,18609.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,08:00,Media histórica,16270.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,08:00,Último observado,16270.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,08:30,Media histórica,12476.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,08:30,Último observado,12476.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,09:00,Media histórica,10666.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,09:00,Último observado,10666.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,09:30,Media histórica,8662.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,09:30,Último observado,8662.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,10:00,Media histórica,7642.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,10:00,Último observado,7642.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,10:30,Media histórica,7193.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,10:30,Último observado,7193.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,11:00,Media histórica,6819.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,11:00,Último observado,6819.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,11:30,Media histórica,6701.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,11:30,Último observado,6701.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,12:00,Media histórica,6817.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,12:00,Último observado,6817.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,12:30,Media histórica,7111.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,12:30,Último observado,7111.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,13:00,Media histórica,7619.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,13:00,Último observado,7619.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,13:30,Media histórica,7118.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,13:30,Último observado,7118.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,14:00,Media histórica,6685.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,14:00,Último observado,6685.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,14:30,Media histórica,6302.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,14:30,Último observado,6302.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,15:00,Media histórica,6462.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,15:00,Último observado,6462.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,15:30,Media histórica,6738.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,15:30,Último observado,6738.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,16:00,Media histórica,7247.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,16:00,Último observado,7247.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,16:30,Media histórica,8031.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,16:30,Último observado,8031.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,17:00,Media histórica,9781.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,17:00,Último observado,9781.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,17:30,Media histórica,11352.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,17:30,Último observado,11352.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,18:00,Media histórica,12850.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,18:00,Último observado,12850.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,18:30,Media histórica,11944.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,18:30,Último observado,11944.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,19:00,Media histórica,10781.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,19:00,Último observado,10781.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,19:30,Media histórica,8611.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,19:30,Último observado,8611.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,20:00,Media histórica,6599.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,20:00,Último observado,6599.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,20:30,Media histórica,5086.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,20:30,Último observado,5086.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,21:00,Media histórica,3705.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,21:00,Último observado,3705.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,21:30,Media histórica,2586.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,21:30,Último observado,2586.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,22:00,Media histórica,1869.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,22:00,Último observado,1869.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,22:30,Media histórica,1195.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,22:30,Último observado,1195.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,23:00,Media histórica,617.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,23:00,Último observado,617.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,23:30,Media histórica,112.0,,Sin umbrales,Sin historial,True,0,,,
+2024-11,Sur,LABORAL,23:30,Último observado,112.0,,Sin umbrales,Sin historial,True,0,,,
+2025-04,Oriente,LABORAL,00:00,Media histórica,310.20000000000005,435.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,00:00,Último observado,310.20000000000005,435.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,00:30,Media histórica,292.8,247.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,00:30,Último observado,292.8,247.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,01:00,Media histórica,167.8,133.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,01:00,Último observado,167.8,133.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,01:30,Media histórica,106.2,43.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,01:30,Último observado,106.2,43.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,02:00,Media histórica,61.4,36.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,02:00,Último observado,61.4,36.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,02:30,Media histórica,37.599999999999994,15.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,02:30,Último observado,37.599999999999994,15.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,03:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Oriente,LABORAL,03:00,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Oriente,LABORAL,03:30,Media histórica,,6.0,Sin dato completo,Bajo,False,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,03:30,Último observado,,6.0,Sin dato completo,Bajo,False,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,04:00,Media histórica,36.4,17.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,04:00,Último observado,36.4,17.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,04:30,Media histórica,53.0,24.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,04:30,Último observado,53.0,24.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,05:00,Media histórica,212.39999999999998,149.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,05:00,Último observado,212.39999999999998,149.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,05:30,Media histórica,1469.6,1219.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,05:30,Último observado,1469.6,1219.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,06:00,Media histórica,5095.0,4624.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,06:00,Último observado,5095.0,4624.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,06:30,Media histórica,15063.2,13653.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,06:30,Último observado,15063.2,13653.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,07:00,Media histórica,25173.0,22920.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,07:00,Último observado,25173.0,22920.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,07:30,Media histórica,28267.4,25621.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,07:30,Último observado,28267.4,25621.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,08:00,Media histórica,29443.6,28533.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,08:00,Último observado,29443.6,28533.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,08:30,Media histórica,25892.4,25380.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,08:30,Último observado,25892.4,25380.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,09:00,Media histórica,21365.4,20893.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,09:00,Último observado,21365.4,20893.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,09:30,Media histórica,17863.6,17062.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,09:30,Último observado,17863.6,17062.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,10:00,Media histórica,14958.0,14501.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,10:00,Último observado,14958.0,14501.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,10:30,Media histórica,13130.2,12857.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,10:30,Último observado,13130.2,12857.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,11:00,Media histórica,13072.8,12447.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,11:00,Último observado,13072.8,12447.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,11:30,Media histórica,12981.2,12453.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,11:30,Último observado,12981.2,12453.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,12:00,Media histórica,13216.6,13086.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,12:00,Último observado,13216.6,13086.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,12:30,Media histórica,14245.6,13641.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,12:30,Último observado,14245.6,13641.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,13:00,Media histórica,15796.0,15616.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,13:00,Último observado,15796.0,15616.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,13:30,Media histórica,15832.8,15692.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,13:30,Último observado,15832.8,15692.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,14:00,Media histórica,16805.6,16141.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,14:00,Último observado,16805.6,16141.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,14:30,Media histórica,16258.4,15389.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,14:30,Último observado,16258.4,15389.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,15:00,Media histórica,17644.2,16329.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,15:00,Último observado,17644.2,16329.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,15:30,Media histórica,18476.2,17231.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,15:30,Último observado,18476.2,17231.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,16:00,Media histórica,21349.4,19614.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,16:00,Último observado,21349.4,19614.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,16:30,Media histórica,23128.4,21203.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,16:30,Último observado,23128.4,21203.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,17:00,Media histórica,27530.2,25328.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,17:00,Último observado,27530.2,25328.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,17:30,Media histórica,27786.2,25760.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,17:30,Último observado,27786.2,25760.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,18:00,Media histórica,29662.8,28645.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,18:00,Último observado,29662.8,28645.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,18:30,Media histórica,24543.0,24148.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,18:30,Último observado,24543.0,24148.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,19:00,Media histórica,20721.0,21293.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,19:00,Último observado,20721.0,21293.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,19:30,Media histórica,14719.6,15647.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,19:30,Último observado,14719.6,15647.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,20:00,Media histórica,13551.6,14557.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,20:00,Último observado,13551.6,14557.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,20:30,Media histórica,9878.4,10805.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,20:30,Último observado,9878.4,10805.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,21:00,Media histórica,7965.8,8695.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,21:00,Último observado,7965.8,8695.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,21:30,Media histórica,6083.6,6162.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,21:30,Último observado,6083.6,6162.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,22:00,Media histórica,4982.6,5050.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,22:00,Último observado,4982.6,5050.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,22:30,Media histórica,2630.4,2614.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,22:30,Último observado,2630.4,2614.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,23:00,Media histórica,1783.4,1912.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,23:00,Último observado,1783.4,1912.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,23:30,Media histórica,1065.8,1284.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Oriente,LABORAL,23:30,Último observado,1065.8,1284.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,00:00,Media histórica,16.2,3.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,00:00,Último observado,16.2,3.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,00:30,Media histórica,12.6,2.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,00:30,Último observado,12.6,2.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,01:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,01:00,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,01:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,01:30,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,02:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,02:00,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,02:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,02:30,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,03:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,03:00,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,03:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,03:30,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,04:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,04:00,Último observado,,,Sin dato completo,Sin historial,False,0,,668.5,1860.9
+2025-04,Sur,LABORAL,04:30,Media histórica,227.8,149.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,04:30,Último observado,227.8,149.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,05:00,Media histórica,1300.8000000000002,1017.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,05:00,Último observado,1300.8000000000002,1017.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,05:30,Media histórica,6340.6,5471.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,05:30,Último observado,6340.6,5471.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,06:00,Media histórica,11096.0,10186.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,06:00,Último observado,11096.0,10186.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,06:30,Media histórica,16236.4,15165.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,06:30,Último observado,16236.4,15165.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,07:00,Media histórica,20766.0,18728.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,07:00,Último observado,20766.0,18728.0,Alto,Alto,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,07:30,Media histórica,19859.6,18609.0,Alto,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,07:30,Último observado,19859.6,18609.0,Alto,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,08:00,Media histórica,17660.6,16270.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,08:00,Último observado,17660.6,16270.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,08:30,Media histórica,14006.2,12476.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,08:30,Último observado,14006.2,12476.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,09:00,Media histórica,11427.8,10666.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,09:00,Último observado,11427.8,10666.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,09:30,Media histórica,9623.6,8662.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,09:30,Último observado,9623.6,8662.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,10:00,Media histórica,8600.8,7642.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,10:00,Último observado,8600.8,7642.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,10:30,Media histórica,8179.8,7193.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,10:30,Último observado,8179.8,7193.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,11:00,Media histórica,7908.0,6819.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,11:00,Último observado,7908.0,6819.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,11:30,Media histórica,7598.4,6701.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,11:30,Último observado,7598.4,6701.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,12:00,Media histórica,7810.2,6817.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,12:00,Último observado,7810.2,6817.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,12:30,Media histórica,8155.6,7111.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,12:30,Último observado,8155.6,7111.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,13:00,Media histórica,8891.6,7619.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,13:00,Último observado,8891.6,7619.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,13:30,Media histórica,8237.6,7118.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,13:30,Último observado,8237.6,7118.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,14:00,Media histórica,7823.8,6685.0,Medio,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,14:00,Último observado,7823.8,6685.0,Medio,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,14:30,Media histórica,7470.2,6302.0,Medio,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,14:30,Último observado,7470.2,6302.0,Medio,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,15:00,Media histórica,7746.0,6462.0,Medio,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,15:00,Último observado,7746.0,6462.0,Medio,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,15:30,Media histórica,8370.2,6738.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,15:30,Último observado,8370.2,6738.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,16:00,Media histórica,8837.2,7247.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,16:00,Último observado,8837.2,7247.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,16:30,Media histórica,9916.8,8031.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,16:30,Último observado,9916.8,8031.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,17:00,Media histórica,11782.8,9781.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,17:00,Último observado,11782.8,9781.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,17:30,Media histórica,13075.4,11352.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,17:30,Último observado,13075.4,11352.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,18:00,Media histórica,13929.6,12850.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,18:00,Último observado,13929.6,12850.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,18:30,Media histórica,12846.6,11944.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,18:30,Último observado,12846.6,11944.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,19:00,Media histórica,11259.6,10781.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,19:00,Último observado,11259.6,10781.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,19:30,Media histórica,8789.2,8611.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,19:30,Último observado,8789.2,8611.0,Medio,Medio,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,20:00,Media histórica,6485.0,6599.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,20:00,Último observado,6485.0,6599.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,20:30,Media histórica,4736.2,5086.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,20:30,Último observado,4736.2,5086.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,21:00,Media histórica,3749.8,3705.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,21:00,Último observado,3749.8,3705.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,21:30,Media histórica,2634.4,2586.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,21:30,Último observado,2634.4,2586.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,22:00,Media histórica,2004.4,1869.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,22:00,Último observado,2004.4,1869.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,22:30,Media histórica,1486.6,1195.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,22:30,Último observado,1486.6,1195.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,23:00,Media histórica,722.6,617.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,23:00,Último observado,722.6,617.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,23:30,Media histórica,168.4,112.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-04,Sur,LABORAL,23:30,Último observado,168.4,112.0,Bajo,Bajo,True,1,2024-11,668.5,1860.9
+2025-11,Oriente,LABORAL,00:00,Media histórica,655.0,372.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,00:00,Último observado,655.0,310.20000000000005,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,00:30,Media histórica,412.4,269.9,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,00:30,Último observado,412.4,292.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,01:00,Media histórica,161.2,150.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,01:00,Último observado,161.2,167.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,01:30,Media histórica,94.80000000000001,74.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,01:30,Último observado,94.80000000000001,106.2,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,02:00,Media histórica,,48.7,Sin dato completo,Bajo,False,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,02:00,Último observado,,61.4,Sin dato completo,Bajo,False,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,02:30,Media histórica,36.4,26.299999999999997,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,02:30,Último observado,36.4,37.599999999999994,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,03:00,Media histórica,27.400000000000002,,Bajo,Sin historial,True,0,,681.7,1872.8
+2025-11,Oriente,LABORAL,03:00,Último observado,27.400000000000002,,Bajo,Sin historial,True,0,,681.7,1872.8
+2025-11,Oriente,LABORAL,03:30,Media histórica,19.8,6.0,Bajo,Bajo,True,1,2024-11,681.7,1872.8
+2025-11,Oriente,LABORAL,03:30,Último observado,19.8,6.0,Bajo,Bajo,True,1,2024-11,681.7,1872.8
+2025-11,Oriente,LABORAL,04:00,Media histórica,34.6,26.7,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,04:00,Último observado,34.6,36.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,04:30,Media histórica,60.2,38.5,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,04:30,Último observado,60.2,53.0,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,05:00,Media histórica,263.6,180.7,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,05:00,Último observado,263.6,212.39999999999998,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,05:30,Media histórica,1525.2,1344.3,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,05:30,Último observado,1525.2,1469.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,06:00,Media histórica,5336.8,4859.5,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,06:00,Último observado,5336.8,5095.0,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,06:30,Media histórica,14674.2,14358.1,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,06:30,Último observado,14674.2,15063.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,07:00,Media histórica,24046.6,24046.5,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,07:00,Último observado,24046.6,25173.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,07:30,Media histórica,27716.2,26944.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,07:30,Último observado,27716.2,28267.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,08:00,Media histórica,29539.199999999997,28988.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,08:00,Último observado,29539.199999999997,29443.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,08:30,Media histórica,26411.8,25636.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,08:30,Último observado,26411.8,25892.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,09:00,Media histórica,21474.800000000003,21129.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,09:00,Último observado,21474.800000000003,21365.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,09:30,Media histórica,18178.6,17462.8,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,09:30,Último observado,18178.6,17863.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,10:00,Media histórica,15437.2,14729.5,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,10:00,Último observado,15437.2,14958.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,10:30,Media histórica,13475.400000000001,12993.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,10:30,Último observado,13475.400000000001,13130.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,11:00,Media histórica,13122.2,12759.9,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,11:00,Último observado,13122.2,13072.8,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,11:30,Media histórica,13217.599999999999,12717.1,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,11:30,Último observado,13217.599999999999,12981.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,12:00,Media histórica,13837.0,13151.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,12:00,Último observado,13837.0,13216.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,12:30,Media histórica,14773.8,13943.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,12:30,Último observado,14773.8,14245.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,13:00,Media histórica,16242.8,15706.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,13:00,Último observado,16242.8,15796.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,13:30,Media histórica,16348.599999999999,15762.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,13:30,Último observado,16348.599999999999,15832.8,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,14:00,Media histórica,16719.8,16473.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,14:00,Último observado,16719.8,16805.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,14:30,Media histórica,16001.8,15823.7,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,14:30,Último observado,16001.8,16258.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,15:00,Media histórica,17682.8,16986.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,15:00,Último observado,17682.8,17644.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,15:30,Media histórica,18344.6,17853.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,15:30,Último observado,18344.6,18476.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,16:00,Media histórica,21280.2,20481.7,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,16:00,Último observado,21280.2,21349.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,16:30,Media histórica,22337.0,22165.7,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,16:30,Último observado,22337.0,23128.4,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,17:00,Media histórica,26483.4,26429.1,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,17:00,Último observado,26483.4,27530.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,17:30,Media histórica,26812.6,26773.1,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,17:30,Último observado,26812.6,27786.2,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,18:00,Media histórica,29367.6,29153.9,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,18:00,Último observado,29367.6,29662.8,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,18:30,Media histórica,25096.2,24345.5,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,18:30,Último observado,25096.2,24543.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,19:00,Media histórica,21904.4,21007.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,19:00,Último observado,21904.4,20721.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,19:30,Media histórica,16670.2,15183.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,19:30,Último observado,16670.2,14719.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,20:00,Media histórica,15607.599999999999,14054.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,20:00,Último observado,15607.599999999999,13551.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,20:30,Media histórica,11426.2,10341.7,Alto,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,20:30,Último observado,11426.2,9878.4,Alto,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,21:00,Media histórica,9833.8,8330.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,21:00,Último observado,9833.8,7965.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,21:30,Media histórica,6845.6,6122.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,21:30,Último observado,6845.6,6083.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,22:00,Media histórica,5614.0,5016.3,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,22:00,Último observado,5614.0,4982.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,22:30,Media histórica,3016.0,2622.2,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,22:30,Último observado,3016.0,2630.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,23:00,Media histórica,2177.8,1847.7,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,23:00,Último observado,2177.8,1783.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,23:30,Media histórica,2125.0,1174.9,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Oriente,LABORAL,23:30,Último observado,2125.0,1065.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,00:00,Media histórica,29.2,9.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,00:00,Último observado,29.2,16.2,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,00:30,Media histórica,,7.3,Sin dato completo,Bajo,False,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,00:30,Último observado,,12.6,Sin dato completo,Bajo,False,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,01:00,Media histórica,6.6000000000000005,,Bajo,Sin historial,True,0,,681.7,1872.8
+2025-11,Sur,LABORAL,01:00,Último observado,6.6000000000000005,,Bajo,Sin historial,True,0,,681.7,1872.8
+2025-11,Sur,LABORAL,01:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,01:30,Último observado,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,02:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,02:00,Último observado,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,02:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,02:30,Último observado,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,03:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,03:00,Último observado,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,03:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,03:30,Último observado,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,04:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,04:00,Último observado,,,Sin dato completo,Sin historial,False,0,,681.7,1872.8
+2025-11,Sur,LABORAL,04:30,Media histórica,246.8,188.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,04:30,Último observado,246.8,227.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,05:00,Media histórica,1324.0,1158.9,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,05:00,Último observado,1324.0,1300.8000000000002,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,05:30,Media histórica,6237.8,5905.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,05:30,Último observado,6237.8,6340.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,06:00,Media histórica,11033.0,10641.0,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,06:00,Último observado,11033.0,11096.0,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,06:30,Media histórica,16095.8,15700.7,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,06:30,Último observado,16095.8,16236.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,07:00,Media histórica,19844.0,19747.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,07:00,Último observado,19844.0,20766.0,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,07:30,Media histórica,19435.8,19234.3,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,07:30,Último observado,19435.8,19859.6,Alto,Alto,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,08:00,Media histórica,16992.6,16965.3,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,08:00,Último observado,16992.6,17660.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,08:30,Media histórica,13615.4,13241.1,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,08:30,Último observado,13615.4,14006.2,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,09:00,Media histórica,11541.4,11046.9,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,09:00,Último observado,11541.4,11427.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,09:30,Media histórica,9575.6,9142.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,09:30,Último observado,9575.6,9623.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,10:00,Media histórica,8640.8,8121.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,10:00,Último observado,8640.8,8600.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,10:30,Media histórica,7982.4,7686.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,10:30,Último observado,7982.4,8179.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,11:00,Media histórica,7797.6,7363.5,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,11:00,Último observado,7797.6,7908.0,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,11:30,Media histórica,7670.0,7149.7,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,11:30,Último observado,7670.0,7598.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,12:00,Media histórica,7912.0,7313.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,12:00,Último observado,7912.0,7810.2,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,12:30,Media histórica,8208.2,7633.3,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,12:30,Último observado,8208.2,8155.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,13:00,Media histórica,8610.6,8255.3,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,13:00,Último observado,8610.6,8891.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,13:30,Media histórica,8202.0,7677.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,13:30,Último observado,8202.0,8237.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,14:00,Media histórica,7770.4,7254.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,14:00,Último observado,7770.4,7823.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,14:30,Media histórica,7283.400000000001,6886.1,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,14:30,Último observado,7283.400000000001,7470.2,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,15:00,Media histórica,7723.8,7104.0,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,15:00,Último observado,7723.8,7746.0,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,15:30,Media histórica,8014.6,7554.1,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,15:30,Último observado,8014.6,8370.2,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,16:00,Media histórica,8590.0,8042.1,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,16:00,Último observado,8590.0,8837.2,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,16:30,Media histórica,9485.6,8973.9,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,16:30,Último observado,9485.6,9916.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,17:00,Media histórica,11192.0,10781.9,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,17:00,Último observado,11192.0,11782.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,17:30,Media histórica,12607.6,12213.7,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,17:30,Último observado,12607.6,13075.4,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,18:00,Media histórica,13731.2,13389.8,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,18:00,Último observado,13731.2,13929.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,18:30,Media histórica,12760.2,12395.3,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,18:30,Último observado,12760.2,12846.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,19:00,Media histórica,11598.0,11020.3,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,19:00,Último observado,11598.0,11259.6,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,19:30,Media histórica,9416.8,8700.1,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,19:30,Último observado,9416.8,8789.2,Medio,Medio,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,20:00,Media histórica,7657.0,6542.0,Medio,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,20:00,Último observado,7657.0,6485.0,Medio,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,20:30,Media histórica,5757.799999999999,4911.1,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,20:30,Último observado,5757.799999999999,4736.2,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,21:00,Media histórica,4473.0,3727.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,21:00,Último observado,4473.0,3749.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,21:30,Media histórica,3248.0,2610.2,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,21:30,Último observado,3248.0,2634.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,22:00,Media histórica,2286.0,1936.7,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,22:00,Último observado,2286.0,2004.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,22:30,Media histórica,1594.6,1340.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,22:30,Último observado,1594.6,1486.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,23:00,Media histórica,814.6,669.8,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,23:00,Último observado,814.6,722.6,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,23:30,Media histórica,214.6,140.2,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2025-11,Sur,LABORAL,23:30,Último observado,214.6,168.4,Bajo,Bajo,True,2,2025-04,681.7,1872.8
+2026-04,Oriente,LABORAL,00:00,Media histórica,520.2,466.73333333333335,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,00:00,Último observado,520.2,655.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,00:30,Media histórica,273.0,317.4,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,00:30,Último observado,273.0,412.4,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,01:00,Media histórica,144.0,154.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,01:00,Último observado,144.0,161.2,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,01:30,Media histórica,84.8,81.33333333333333,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,01:30,Último observado,84.8,94.80000000000001,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,02:00,Media histórica,,48.7,Sin dato completo,Bajo,False,2,2025-04,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,02:00,Último observado,,61.4,Sin dato completo,Bajo,False,2,2025-04,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,02:30,Media histórica,37.0,29.666666666666668,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,02:30,Último observado,37.0,36.4,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,03:00,Media histórica,33.2,27.400000000000002,Bajo,Bajo,True,1,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,03:00,Último observado,33.2,27.400000000000002,Bajo,Bajo,True,1,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,03:30,Media histórica,,12.9,Sin dato completo,Bajo,False,2,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,03:30,Último observado,,19.8,Sin dato completo,Bajo,False,2,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,04:00,Media histórica,33.4,29.333333333333332,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,04:00,Último observado,33.4,34.6,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,04:30,Media histórica,59.6,45.73333333333333,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,04:30,Último observado,59.6,60.2,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,05:00,Media histórica,291.0,208.33333333333334,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,05:00,Último observado,291.0,263.6,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,05:30,Media histórica,1581.8,1404.6000000000001,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,05:30,Último observado,1581.8,1525.2,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,06:00,Media histórica,5599.200000000001,5018.599999999999,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,06:00,Último observado,5599.200000000001,5336.8,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,06:30,Media histórica,16492.4,14463.466666666667,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,06:30,Último observado,16492.4,14674.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,07:00,Media histórica,26605.6,24046.533333333336,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,07:00,Último observado,26605.6,24046.6,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,07:30,Media histórica,28615.600000000002,27201.533333333336,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,07:30,Último observado,28615.600000000002,27716.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,08:00,Media histórica,29211.6,29171.93333333333,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,08:00,Último observado,29211.6,29539.199999999997,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,08:30,Media histórica,26010.6,25894.733333333334,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,08:30,Último observado,26010.6,26411.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,09:00,Media histórica,21088.800000000003,21244.4,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,09:00,Último observado,21088.800000000003,21474.800000000003,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,09:30,Media histórica,18149.4,17701.399999999998,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,09:30,Último observado,18149.4,18178.6,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,10:00,Media histórica,15515.0,14965.4,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,10:00,Último observado,15515.0,15437.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,10:30,Media histórica,13752.4,13154.200000000003,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,10:30,Último observado,13752.4,13475.400000000001,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,11:00,Media histórica,13328.0,12880.666666666666,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,11:00,Último observado,13328.0,13122.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,11:30,Media histórica,13282.6,12883.933333333334,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,11:30,Último observado,13282.6,13217.599999999999,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,12:00,Media histórica,13739.0,13379.866666666667,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,12:00,Último observado,13739.0,13837.0,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,12:30,Media histórica,14797.6,14220.133333333331,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,12:30,Último observado,14797.6,14773.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,13:00,Media histórica,16238.400000000001,15884.933333333334,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,13:00,Último observado,16238.400000000001,16242.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,13:30,Media histórica,16499.2,15957.799999999997,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,13:30,Último observado,16499.2,16348.599999999999,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,14:00,Media histórica,17276.2,16555.466666666664,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,14:00,Último observado,17276.2,16719.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,14:30,Media histórica,16664.4,15883.066666666666,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,14:30,Último observado,16664.4,16001.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,15:00,Media histórica,17825.0,17218.666666666668,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,15:00,Último observado,17825.0,17682.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,15:30,Media histórica,18865.4,18017.266666666666,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,15:30,Último observado,18865.4,18344.6,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,16:00,Media histórica,22153.800000000003,20747.86666666667,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,16:00,Último observado,22153.800000000003,21280.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,16:30,Media histórica,23856.6,22222.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,16:30,Último observado,23856.6,22337.0,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,17:00,Media histórica,28051.4,26447.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,17:00,Último observado,28051.4,26483.4,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,17:30,Media histórica,29011.2,26786.266666666663,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,17:30,Último observado,29011.2,26812.6,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,18:00,Media histórica,30964.6,29225.13333333333,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,18:00,Último observado,30964.6,29367.6,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,18:30,Media histórica,25917.199999999997,24595.733333333334,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,18:30,Último observado,25917.199999999997,25096.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,19:00,Media histórica,21883.0,21306.133333333335,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,19:00,Último observado,21883.0,21904.4,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,19:30,Media histórica,15625.2,15678.933333333334,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,19:30,Último observado,15625.2,16670.2,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,20:00,Media histórica,14127.6,14572.066666666666,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,20:00,Último observado,14127.6,15607.599999999999,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,20:30,Media histórica,10077.8,10703.2,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,20:30,Último observado,10077.8,11426.2,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,21:00,Media histórica,8892.8,8831.533333333333,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,21:00,Último observado,8892.8,9833.8,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,21:30,Media histórica,6245.4,6363.733333333334,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,21:30,Último observado,6245.4,6845.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,22:00,Media histórica,5277.0,5215.533333333334,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,22:00,Último observado,5277.0,5614.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,22:30,Media histórica,2660.2,2753.4666666666667,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,22:30,Último observado,2660.2,3016.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,23:00,Media histórica,1737.2,1957.7333333333336,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,23:00,Último observado,1737.2,2177.8,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,23:30,Media histórica,1105.2,1491.6000000000001,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Oriente,LABORAL,23:30,Último observado,1105.2,2125.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,00:00,Media histórica,40.8,16.133333333333333,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,00:00,Último observado,40.8,29.2,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,00:30,Media histórica,,7.3,Sin dato completo,Bajo,False,2,2025-04,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,00:30,Último observado,,12.6,Sin dato completo,Bajo,False,2,2025-04,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,01:00,Media histórica,,6.6000000000000005,Sin dato completo,Bajo,False,1,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,01:00,Último observado,,6.6000000000000005,Sin dato completo,Bajo,False,1,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,01:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,01:30,Último observado,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,02:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,02:00,Último observado,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,02:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,02:30,Último observado,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,03:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,03:00,Último observado,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,03:30,Media histórica,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,03:30,Último observado,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,04:00,Media histórica,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,04:00,Último observado,,,Sin dato completo,Sin historial,False,0,,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,04:30,Media histórica,286.2,207.86666666666667,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,04:30,Último observado,286.2,246.8,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,05:00,Media histórica,1443.8,1213.9333333333334,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,05:00,Último observado,1443.8,1324.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,05:30,Media histórica,6742.0,6016.466666666667,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,05:30,Último observado,6742.0,6237.8,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,06:00,Media histórica,11587.6,10771.666666666666,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,06:00,Último observado,11587.6,11033.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,06:30,Media histórica,17158.2,15832.4,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,06:30,Último observado,17158.2,16095.8,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,07:00,Media histórica,21232.0,19779.333333333332,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,07:00,Último observado,21232.0,19844.0,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,07:30,Media histórica,20108.399999999998,19301.466666666664,Alto,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,07:30,Último observado,20108.399999999998,19435.8,Alto,Alto,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,08:00,Media histórica,17407.0,16974.399999999998,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,08:00,Último observado,17407.0,16992.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,08:30,Media histórica,13791.400000000001,13365.866666666667,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,08:30,Último observado,13791.400000000001,13615.4,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,09:00,Media histórica,11427.4,11211.733333333332,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,09:00,Último observado,11427.4,11541.4,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,09:30,Media histórica,9657.6,9287.066666666666,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,09:30,Último observado,9657.6,9575.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,10:00,Media histórica,8741.4,8294.533333333333,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,10:00,Último observado,8741.4,8640.8,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,10:30,Media histórica,8251.6,7785.066666666666,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,10:30,Último observado,8251.6,7982.4,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,11:00,Media histórica,7872.6,7508.2,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,11:00,Último observado,7872.6,7797.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,11:30,Media histórica,7628.8,7323.133333333334,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,11:30,Último observado,7628.8,7670.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,12:00,Media histórica,8140.0,7513.066666666667,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,12:00,Último observado,8140.0,7912.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,12:30,Media histórica,8370.0,7824.933333333334,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,12:30,Último observado,8370.0,8208.2,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,13:00,Media histórica,8878.0,8373.733333333332,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,13:00,Último observado,8878.0,8610.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,13:30,Media histórica,8305.2,7852.533333333333,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,13:30,Último observado,8305.2,8202.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,14:00,Media histórica,8029.0,7426.399999999999,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,14:00,Último observado,8029.0,7770.4,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,14:30,Media histórica,7724.8,7018.533333333334,Medio,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,14:30,Último observado,7724.8,7283.400000000001,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,15:00,Media histórica,8031.8,7310.599999999999,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,15:00,Último observado,8031.8,7723.8,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,15:30,Media histórica,8579.4,7707.600000000001,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,15:30,Último observado,8579.4,8014.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,16:00,Media histórica,9279.4,8224.733333333334,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,16:00,Último observado,9279.4,8590.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,16:30,Media histórica,10418.0,9144.466666666667,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,16:30,Último observado,10418.0,9485.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,17:00,Media histórica,12640.4,10918.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,17:00,Último observado,12640.4,11192.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,17:30,Media histórica,14104.4,12345.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,17:30,Último observado,14104.4,12607.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,18:00,Media histórica,15352.4,13503.6,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,18:00,Último observado,15352.4,13731.2,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,18:30,Media histórica,13838.0,12516.933333333334,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,18:30,Último observado,13838.0,12760.2,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,19:00,Media histórica,11782.6,11212.866666666667,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,19:00,Último observado,11782.6,11598.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,19:30,Media histórica,9333.2,8939.0,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,19:30,Último observado,9333.2,9416.8,Medio,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,20:00,Media histórica,7136.0,6913.666666666667,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,20:00,Último observado,7136.0,7657.0,Bajo,Medio,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,20:30,Media histórica,5163.2,5193.333333333333,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,20:30,Último observado,5163.2,5757.799999999999,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,21:00,Media histórica,3859.8,3975.933333333333,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,21:00,Último observado,3859.8,4473.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,21:30,Media histórica,2888.6,2822.7999999999997,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,21:30,Último observado,2888.6,3248.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,22:00,Media histórica,2272.4,2053.133333333333,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,22:00,Último observado,2272.4,2286.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,22:30,Media histórica,1672.2,1425.3999999999999,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,22:30,Último observado,1672.2,1594.6,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,23:00,Media histórica,788.2,718.0666666666666,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,23:00,Último observado,788.2,814.6,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,23:30,Media histórica,194.0,165.0,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886
+2026-04,Sur,LABORAL,23:30,Último observado,194.0,214.6,Bajo,Bajo,True,3,2025-11,714.3,1930.5088888888886

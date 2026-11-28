@@ -1,0 +1,46 @@
+{
+  "fecha_utc": "2026-11-28T20:24:09.928502+00:00",
+  "estado_4_bis": "completada",
+  "pruebas": {
+    "n": 54,
+    "resultado": "OK",
+    "comando": "PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --with-requirements Etapa_04/requirements.txt python -B -m unittest discover -s Etapa_04/codigo/tests -t Etapa_04/codigo -p 'test_*.py' -v"
+  },
+  "notebook": {
+    "fuente": "Etapa_04/notebooks/subidas_laborales_reproducible.ipynb",
+    "ejecutado": "tmp/subidas_laborales_ejecutado.ipynb",
+    "sha256_ejecutado": "0697562d32593e7727456c448227455025b62416e1d44829d45e63d2c1aef689",
+    "celdas_codigo_ejecutadas": 5,
+    "errores": 0
+  },
+  "conservacion": {
+    "manifiesto_antes": "Etapa_04/resultados/modelos/subidas/preservacion_antes.json",
+    "n_archivos": 106,
+    "sha256_antes_despues_identicos": true,
+    "incluye_caches_previas": true,
+    "escrituras_en_etapas_previas": false,
+    "fuentes": "El notebook verificó inventario/tamaño/mtime de todas las fuentes antes/después; no se rehashó el conjunto de 27 GB. Los candidatos de Subidas tienen SHA-256 en el inventario.",
+    "complemento_diario": "No se ejecutó pipeline_completo.py ni se reescribieron resultados diarios."
+  },
+  "avance_4_ter": {
+    "diagnostico_4_11": "residuos/sector/franja/bandas/corte completados; nuevos ajustes pendientes",
+    "inventario_4_12": "37 candidatos/fuentes locales con metadatos/hash; estructura e integración pendientes",
+    "ablacion_4_13": "no implementada: compatibilidad y disponibilidad real no certificadas"
+  },
+  "pendientes": [
+    "0.5: relectura/certificación de los cuatro ZIP 2024–2025 preservados",
+    "2.6, 3.3, 4.2–4.3: observaciones feriadas/días comparables y meses completos no disponibles",
+    "4.11: nuevos ajustes requieren historia y validación temporal suficiente",
+    "4.12: certificar estructura/unidad/cobertura/revisiones e integrar solo fuentes compatibles",
+    "4.13: comprobar compatibilidad y fecha real de publicación de Etapas",
+    "5.2: póster/presentación a cargo del usuario"
+  ],
+  "archivos_codigo_sha256": {
+    "Etapa_04/codigo/subidas/analisis_sectores.py": "0a4beb282ffc65ed3ad3ee18d856236deb058b7f4972349ccc46d4fcf9fda1a3",
+    "Etapa_04/codigo/subidas/base_reproducible.py": "120cf3b1fe0c52499b571568349f9dacca8ec0b13980fb155337215a2f8e2347",
+    "Etapa_04/codigo/subidas/comparacion_modelos.py": "bd2c2cf715adb4e248de54953f458d69188b8a9e71080e2c722030a0b50a5a83",
+    "Etapa_04/codigo/subidas/diagnostico_errores.py": "71398ddc37f5c8da70492478e40726cf395538ffc313c8d7372eaf3769133972",
+    "Etapa_04/codigo/subidas/pronostico_sectorial_simple.py": "49b7fe7404a54f1897bfc5d69ba415d6bfe2b93bb063690ce6edf74e0dde9238"
+  },
+  "aclaracion": "Reentrenamiento laboral no mejoró Ridge/GB frente a III sobre las mismas claves; no atribuir diferencia exclusivamente al filtro, cambiaron regularización/escalado."
+}
