@@ -133,7 +133,9 @@ function renderEvaluacion(evaluacion) {
   }));
   $("hallazgo").textContent = `${c.n_completas} objetivos completos; ${c.n_incompletas} incompletos y ${c.n_completas_fuera_comparacion} completos fuera de comparación (${c.n_completas_sin_historia} sin historia). ` +
     (conjunto
-      ? `La elección académica conjunta registrada es ${meta.eleccion_academica}. Una victoria en un corte no demuestra estabilidad futura.`
+      ? (meta.modelo_final
+        ? `Modelo final: ${meta.modelo_final.metodo} con historial ${meta.modelo_final.historial}, WAPE ${mostrar(meta.modelo_final.WAPE_pct, " %")} en estas mismas claves (${firmado.format(meta.modelo_final.dif_vs_ganador_numerico_pp)} pp frente a ${meta.ganador_numerico}, IC 95 % [${firmado.format(meta.modelo_final.dif_IC95[0])}; ${firmado.format(meta.modelo_final.dif_IC95[1])}]). Esta tabla muestra el experimento con cuatro cortes, sin 2023.`
+        : `La elección académica conjunta registrada es ${meta.eleccion_academica}. Una victoria en un corte no demuestra estabilidad futura.`)
       : "El ganador de esta selección puede diferir del conjunto. No se elige un modelo basándose solo en su mejor corte.") +
     " La diferencia III/IV no aísla el efecto del filtro laboral: también cambiaron parámetros y escalado.";
 }

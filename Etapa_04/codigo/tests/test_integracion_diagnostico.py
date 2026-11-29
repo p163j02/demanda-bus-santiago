@@ -236,10 +236,11 @@ class TestIntegracionDiagnostico(unittest.TestCase):
         with tempfile.TemporaryDirectory() as carpeta:
             salida = Path(carpeta) / "raw.csv"
             actual.to_csv(salida, index=False)
-            editado = actual.assign(subidas=99.).to_csv(index=False)
+            # Bytes exactos: en Windows to_csv() usa CRLF y write_text() lo duplicaría a CR CR LF.
+            editado = actual.assign(subidas=99.).to_csv(index=False).encode("utf-8")
             def leer_y_editar(*args, **kwargs):
                 datos = lector(*args, **kwargs)
-                salida.write_text(editado)
+                salida.write_bytes(editado)
                 return datos
             with patch.object(h, "SALIDA", salida), patch.object(h, "RESULTADOS", Path(carpeta)), \
                  patch.object(h, "HISTORICOS", ["2023-04"]), patch.object(h.pd, "read_csv", side_effect=leer_y_editar), \
@@ -247,7 +248,7 @@ class TestIntegracionDiagnostico(unittest.TestCase):
                 pool.return_value.__enter__.return_value.map.return_value = [(resumen(), auditoria)]
                 with self.assertRaisesRegex(ValueError, "raw cambió"):
                     h.main()
-            self.assertEqual(salida.read_text(), editado)
+            self.assertEqual(salida.read_bytes(), editado)
 
     def test_error_extraccion_preserva_raw(self):
         actual = f0.completar_panel(f0.panel_bus(resumen()))

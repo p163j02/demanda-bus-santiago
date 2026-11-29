@@ -30,7 +30,10 @@ class ApiTests(unittest.TestCase):
         d = r.json()
         self.assertEqual(d['cortes'], ['2025-11', '2026-04'])
         self.assertEqual(len(d['fuentes']), 3)
-        self.assertEqual(d['eleccion_academica'], 'Último observado')
+        self.assertEqual(d['ganador_numerico'], 'Último observado')
+        self.assertEqual(d['eleccion_academica'], 'Gradient Boosting (log)')
+        self.assertEqual(d['modelo_final']['metodo'], 'Gradient Boosting (log)')
+        self.assertLess(d['modelo_final']['dif_IC95'][1], 0)
         self.assertNotIn('/home/', r.text)
         self.assertEqual(self.client.get('/docs').status_code, 200)
         self.assertIn('/api/perfil', self.client.get('/openapi.json').json()['paths'])
@@ -60,7 +63,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(e['cobertura']['n_evaluadas'], 172)
         self.assertEqual(e['cobertura']['n_completas_sin_historia'], 2)
         self.assertAlmostEqual(e['cobertura']['cobertura_pct'], 89.58333333333333)
-        with (RESULTADOS / 'metricas_anterior_nueva.csv').open() as archivo:
+        with (RESULTADOS / 'metricas_anterior_nueva.csv').open(encoding='utf-8') as archivo:
             for esperado in csv.DictReader(archivo):
                 actual = next(m for m in e['metricas'] if (m['version'], m['metodo']) == (esperado['version'], esperado['metodo']))
                 for campo in ['WAPE_pct', 'MAE', 'sesgo_pct']:
@@ -139,12 +142,12 @@ class CalculoYLecturaTests(unittest.TestCase):
                 for fuente in ['predicciones_modelos.csv', 'comparacion_anterior_nueva.csv', 'seleccion.json']:
                     shutil.copyfile(RESULTADOS / fuente, carpeta / fuente)
                 path = carpeta / nombre
-                with path.open() as archivo:
+                with path.open(encoding='utf-8') as archivo:
                     reader = csv.DictReader(archivo)
                     columnas = reader.fieldnames
                     filas = list(reader)
                 filas[0][campo] = valor
-                with path.open('w', newline='') as archivo:
+                with path.open('w', newline='', encoding='utf-8') as archivo:
                     writer = csv.DictWriter(archivo, fieldnames=columnas)
                     writer.writeheader()
                     writer.writerows(filas)
@@ -157,9 +160,9 @@ class CalculoYLecturaTests(unittest.TestCase):
             for fuente in ['predicciones_modelos.csv', 'comparacion_anterior_nueva.csv', 'seleccion.json']:
                 shutil.copyfile(RESULTADOS / fuente, carpeta / fuente)
             path = carpeta / 'seleccion.json'
-            seleccion = json.loads(path.read_text())
+            seleccion = json.loads(path.read_text(encoding='utf-8'))
             seleccion['ganador_numerico'] = 'Ridge (log)'
-            path.write_text(json.dumps(seleccion))
+            path.write_text(json.dumps(seleccion), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'desactualizado'):
                 leer_resultados(carpeta)
 
@@ -170,7 +173,7 @@ class CalculoYLecturaTests(unittest.TestCase):
                 for fuente in ['predicciones_modelos.csv', 'comparacion_anterior_nueva.csv', 'seleccion.json']:
                     shutil.copyfile(RESULTADOS / fuente, carpeta / fuente)
                 path = carpeta / ('comparacion_anterior_nueva.csv' if accion == 'comparacion_recortada' else 'predicciones_modelos.csv')
-                with path.open() as archivo:
+                with path.open(encoding='utf-8') as archivo:
                     reader = csv.DictReader(archivo)
                     columnas = reader.fieldnames
                     filas = list(reader)
@@ -180,7 +183,7 @@ class CalculoYLecturaTests(unittest.TestCase):
                     filas = filas[1:]
                 else:
                     filas = [f for f in filas if not (f['periodo'] == '2025-11' and f['sector'] == 'Oriente' and f['media_hora'] == '00:00')]
-                with path.open('w', newline='') as archivo:
+                with path.open('w', newline='', encoding='utf-8') as archivo:
                     writer = csv.DictWriter(archivo, fieldnames=columnas)
                     writer.writeheader()
                     writer.writerows(filas)
