@@ -2,7 +2,7 @@
   "criterio": "Menor WAPE_pct conjunto sobre claves completas comunes de 2025-11 + 2026-04",
   "tolerancia_empate_pp": 0.1,
   "ganador_numerico": "Último observado",
-  "eleccion_academica": "Último observado",
+  "eleccion_academica": "Gradient Boosting (log)",
   "empatados_practicos": [
     "Último observado"
   ],
@@ -325,5 +325,48 @@
     "Cuatro cortes discontinuos; solo uno/dos cortes objetivo para entrenar.",
     "Evaluación retrospectiva no ciega; no prueba de mejora operativa.",
     "Sin feriados, nuevos históricos ni predictores Etapas."
-  ]
+  ],
+  "modelo_final": {
+    "metodo": "Gradient Boosting (log)",
+    "historial": "Subidas laborales 2023-04 → 2026-04 (7 cortes)",
+    "WAPE_pct": 3.2202,
+    "WAPE_por_corte": {
+      "2025-11": 3.0625,
+      "2026-04": 3.3745
+    },
+    "dif_vs_ganador_numerico_pp": -0.9062,
+    "dif_IC95": [
+      -1.3417,
+      -0.4544
+    ],
+    "n_claves": 172,
+    "parametros": {
+      "ridge_alpha": 10.0,
+      "gb": {
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 0
+      },
+      "variables": [
+        "log_media",
+        "log_ultimo",
+        "hora_sin",
+        "hora_cos",
+        "temporada_nov",
+        "sector_sur"
+      ]
+    },
+    "regla": "Si un método con historial ampliado 2023 supera al ganador numérico de IV sobre las mismas claves y el IC 95 % bootstrap de la diferencia excluye 0, es el modelo final.",
+    "fuente": "Etapa_04/resultados/modelos/subidas/sensibilidad_2023/resumen.json",
+    "fuente_sha256": "67ce228bb62ad61310cd8c993e4f69dbbfcc841ee0de36d0459202963ab76532",
+    "limites": [
+      "Filtro BUS 2023 por código de servicio; los libros no traen columna de modo.",
+      "Cobertura 2023 menor en Sur (40–42 de 48 franjas completas).",
+      "La elección final se registra en seleccion.json (bloque modelo_final)."
+    ]
+  }
 }

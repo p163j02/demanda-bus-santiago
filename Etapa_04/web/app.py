@@ -101,13 +101,21 @@ def leer_resultados(carpeta):
         raise ValueError("Tolerancia de selección inválida")
     empatados = [m["metodo"] for m in ranking if m["WAPE_pct"] <= ranking[0]["WAPE_pct"] + tolerancia]
     eleccion = "Ridge (log)" if "Ridge (log)" in empatados else ganador
-    if (seleccion["ganador_numerico"] != ganador or seleccion["eleccion_academica"] != eleccion
+    # La elección final puede venir de la sensibilidad con historial 2023 (bloque modelo_final),
+    # siempre que sea un método conocido; el ganador numérico de IV se sigue verificando.
+    final = seleccion.get("modelo_final")
+    eleccion_valida = (seleccion["eleccion_academica"] == eleccion
+                       or (final is not None and final.get("metodo") == seleccion["eleccion_academica"]
+                           and final["metodo"] in METODOS))
+    if (seleccion["ganador_numerico"] != ganador or not eleccion_valida
             or sorted(seleccion["pruebas"]) != cortes):
         raise ValueError("seleccion.json desactualizado respecto a las predicciones IV")
     fuentes.append({"archivo": seleccion_path.name, "sha256": hashlib.sha256(seleccion_bytes).hexdigest()})
+    modelo_final = None if final is None else {k: final[k] for k in
+                   ["metodo", "historial", "WAPE_pct", "WAPE_por_corte", "dif_vs_ganador_numerico_pp", "dif_IC95", "n_claves"]}
     return dict(filas=list(filas.values()), cortes=cortes, sectores=sectores, fuentes=fuentes,
                 ganador_numerico=seleccion["ganador_numerico"], criterio=seleccion["criterio"],
-                eleccion_academica=seleccion["eleccion_academica"])
+                eleccion_academica=seleccion["eleccion_academica"], modelo_final=modelo_final)
 
 
 def filtrar(datos, periodo=None, sector=None):
@@ -165,7 +173,8 @@ def crear_app(carpeta=RESULTADOS):
         datos = request.app.state.datos
         return dict(cortes=datos["cortes"], sectores=datos["sectores"], metodos=METODOS, versiones=VERSIONES,
                     unidad=UNIDAD, ganador_numerico=datos["ganador_numerico"], criterio=datos["criterio"],
-                    eleccion_academica=datos["eleccion_academica"], fuentes=datos["fuentes"],
+                    eleccion_academica=datos["eleccion_academica"], modelo_final=datos["modelo_final"],
+                    fuentes=datos["fuentes"],
                     alcance="Dos cortes de evaluación retrospectiva; no demanda en tiempo real ni pasajeros únicos.")
 
     @app.get("/api/perfil")

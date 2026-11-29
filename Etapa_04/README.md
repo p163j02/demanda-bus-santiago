@@ -14,7 +14,7 @@ Este directorio contiene el **complemento diario de Etapas** y la **continuidad 
 | Dummies | Calendario nacional Chile 2022–2026 con `holidays`; IR = cinco feriados obligatorios del comercio de Ley 19.973, RE = demás feriados del catálogo. No hay feriados observados en el panel. |
 | Demanda mensual | Agregados por mes de fecha con cobertura explícita. **No hay totales mensuales completos** ni extrapolación. |
 | Modelo diario complementario | OLS con las dummies identificables y validación temporal contra media histórica y último corte observado, sobre las mismas fechas diarias sectoriales. Los efectos IR/RE no son estimables. |
-| Modelado principal con Subidas | Ejecutado: media histórica, último observado, Ridge y GB laborales; comparación con III sobre 172 claves idénticas, parámetros fijos y etiquetas con umbrales comunes. Gana Último observado. Diagnóstico de errores e inventario preliminar de 37 candidatos/fuentes locales; sin nuevos cortes integrados. |
+| Modelado principal con Subidas | Ejecutado: media histórica, último observado, Ridge y GB laborales; comparación con III sobre 172 claves idénticas, parámetros fijos y etiquetas con umbrales comunes. Gana Último observado. Diagnóstico de errores e inventario preliminar de 37 candidatos/fuentes locales; sin nuevos cortes integrados. **Modelo final: Gradient Boosting con historial 2023** (ver abajo). |
 | Diagnóstico de medida | Abril de 2026 completo: BUS/BUS+ZP, registros/expansión y control contra el raw. No cambia automáticamente la definición de demanda. |
 | Reproducción | [Notebook diario](notebooks/etapa_iv_reproducible.ipynb) y [notebook principal de Subidas](notebooks/subidas_laborales_reproducible.ipynb), con 54 pruebas de IV. El póster queda fuera de este trabajo, a cargo del usuario. |
 
@@ -108,7 +108,19 @@ uv run --with-requirements Etapa_04/requirements.txt --with nbconvert --with ipy
 
 Se evalúan 172 claves comunes de 192 nominales (89,58 %), en noviembre de 2025 y abril de 2026. Hay 174 objetivos completos; dos carecen de historia. Oriente aporta 92 claves y Sur 80. Los modelos entrenan con 87 filas objetivo del corte 2025-04 para noviembre, y 173 de 2025-04 + 2025-11 para abril; los antecedentes de cada fila usan cortes anteriores a ella.
 
-Gana **Último observado** en el conjunto. GB gana abril de 2026 (2,817 %) pero no noviembre de 2025 (7,390 %). El empate práctico se fijó en 0,1 puntos porcentuales; Ridge no cumple esa tolerancia, por lo que no se elige por preferencia académica. El reentrenamiento laboral no mejora Ridge/GB respecto a III sobre estas claves. También cambiaron parámetros/escalado: no se atribuye esa diferencia exclusivamente al filtro.
+Con estos cuatro cortes gana **Último observado** en el conjunto. GB gana abril de 2026 (2,817 %) pero no noviembre de 2025 (7,390 %). El empate práctico se fijó en 0,1 puntos porcentuales; Ridge no cumple esa tolerancia, por lo que no se elige por preferencia académica. El reentrenamiento laboral no mejora Ridge/GB respecto a III sobre estas claves. También cambiaron parámetros/escalado: no se atribuye esa diferencia exclusivamente al filtro.
+
+### Modelo final: Gradient Boosting con historial 2023
+
+`codigo/subidas/sensibilidad_historial_2023.py` repite exactamente este modelado (mismo código, parámetros y 172 claves) agregando las Subidas laborales de 2023-04, 2023-08 y 2023-11. Con el historial original reproduce el WAPE publicado.
+
+| Método | Historial | WAPE conjunto | 2025-11 | 2026-04 |
+|---|---|---:|---:|---:|
+| **Gradient Boosting (log)** | + 2023 | **3,220 %** | **3,062 %** | **3,374 %** |
+| Ridge (log) | + 2023 | 4,109 % | 4,831 % | 3,402 % |
+| Último observado | original | 4,131 % | 3,698 % | 4,555 % |
+
+Gradient Boosting + 2023 frente a Último observado: −0,91 pp, IC 95 % bootstrap [−1,34; −0,45]; gana en ambos cortes. Por la regla registrada en `seleccion.json` (`modelo_final.regla`), es el **modelo final**: `eleccion_academica` = Gradient Boosting y `ganador_numerico` sigue siendo Último observado, que es el resultado con cuatro cortes. Límites: filtro BUS de 2023 por código de servicio (sin columna de modo) y menor cobertura del Sur en 2023 (40–42 de 48 franjas). Para reproducirlo hacen falta los ZIP de 2023 (`--subidas-dir`) y `pyxlsb`.
 
 Ridge predice una corrección residual en logaritmos sobre la media histórica, con `StandardScaler` ajustado solo en entrenamiento y alpha fijo 10. GB conserva ese objetivo residual, con 200 iteraciones, aprendizaje 0,05, profundidad 3, hoja mínima 10, L2=1, semilla 0 y `early_stopping=False`. No hay división aleatoria ni tuning sobre prueba. Las dummies constantes de tipo de día se eliminaron. Las predicciones se revierten a la escala original y se validan finitas/no negativas.
 
@@ -241,7 +253,7 @@ Etapa_04/
 
 En el complemento de Etapas se trabajó con fechas individuales, filtro real lun-vie, calendario legal y cobertura de cada mes. Esto no sustituye el objetivo principal de promedios laborales de Subidas. La muestra no permite medir efectos de feriados ni demanda mensual real. Esos límites son parte del resultado, no evidencia de efectos nulos.
 
-**Siguiente trabajo de modelado:** auditar la estructura, unidad, cobertura y revisiones de los históricos locales de Subidas inventariados, integrar solo los compatibles y reservar otro corte de evaluación. El diagnóstico de 4.11 está hecho; nuevos ajustes y la ablación con Etapas siguen pendientes. La Fase 4 bis está cerrada con Último observado como ganador.
+**Siguiente trabajo de modelado:** auditar la estructura, unidad, cobertura y revisiones de los históricos locales de Subidas inventariados, integrar solo los compatibles y reservar otro corte de evaluación. El diagnóstico de 4.11 está hecho; nuevos ajustes y la ablación con Etapas siguen pendientes. La Fase 4 bis está cerrada: Último observado gana con cuatro cortes y Gradient Boosting con historial 2023 es el modelo final.
 
 **Pendientes del complemento diario:** certificar los otros cuatro cortes preservados, contrastar la definición BUS+ZP sin expansión en más cortes y conseguir días feriados y meses completos. Las filas dañadas de la fuente histórica no se reconstruyeron; el reporte permite cuantificar la exclusión, no conocer su demanda perdida. Después se podrán completar 2.6, 3.3, 4.2–4.3 del plan. El póster/presentación (5.2) queda fuera del alcance del asistente, a cargo del usuario.
 

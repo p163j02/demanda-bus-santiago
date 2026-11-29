@@ -83,4 +83,4 @@ El smoke test revisa carga, filtros, versiones, métricas, trazos distintos, int
 
 ## Interpretación
 
-El menor WAPE conjunto de IV sigue siendo **Último observado (4,13 %)**. GB gana abril de 2026, pero no noviembre de 2025. La diferencia respecto a III no aísla el efecto del filtro laboral porque cambiaron parámetros y escalado. Dos cortes no permiten garantizar desempeño futuro ni recomendar flota/frecuencias. Un frontend comunica estos resultados; no amplía la evidencia disponible.
+Con los cuatro cortes de IV, el menor WAPE conjunto es **Último observado (4,13 %)**. El **modelo final** registrado en `seleccion.json` es **Gradient Boosting con historial 2023** (3,22 %, IC 95 % de la diferencia [−1,34; −0,45]); el panel lo indica en el texto del hallazgo, mientras la tabla sigue mostrando el experimento con cuatro cortes. GB gana abril de 2026, pero no noviembre de 2025. La diferencia respecto a III no aísla el efecto del filtro laboral porque cambiaron parámetros y escalado. Dos cortes no permiten garantizar desempeño futuro ni recomendar flota/frecuencias. Un frontend comunica estos resultados; no amplía la evidencia disponible.

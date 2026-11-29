@@ -158,6 +158,6 @@
   "limites": [
     "Filtro BUS 2023 por código de servicio; los libros no traen columna de modo.",
     "Cobertura 2023 menor en Sur (40–42 de 48 franjas completas).",
-    "Sensibilidad: no reemplaza seleccion.json de IV."
+    "La elección final se registra en seleccion.json (bloque modelo_final)."
   ]
 }
