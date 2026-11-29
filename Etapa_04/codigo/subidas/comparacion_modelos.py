@@ -167,6 +167,37 @@ def comparar_anterior(pred, anterior=None):
     return comparables, resumir(comparables, ambos, ["version", "metodo"]), comunes
 
 
+SENSIBILIDAD_2023 = RESULTADOS / "sensibilidad_2023" / "resumen.json"
+REGLA_MODELO_FINAL = ("Si un método con historial ampliado 2023 supera al ganador numérico de IV sobre las "
+                      "mismas claves y el IC 95 % bootstrap de la diferencia excluye 0, es el modelo final.")
+
+
+def aplicar_modelo_final(seleccion, ruta=SENSIBILIDAD_2023):
+    """Elección final con la sensibilidad al historial 2023, si existe y es concluyente.
+
+    `ganador_numerico` conserva el resultado del experimento con cuatro cortes; solo
+    `eleccion_academica` y `modelo_final` reflejan la evidencia ampliada.
+    """
+    if not ruta.exists():
+        return seleccion
+    resumen = json.loads(ruta.read_text(encoding="utf-8"))
+    referencia = f"IV original (2024-11 →) | {seleccion['ganador_numerico']}"
+    mejor = resumen["ranking"][0]
+    if (resumen.get("referencia") != referencia or not mejor["historial"].startswith("IV + 2023")
+            or not mejor["dif_IC95_sup"] < 0 or resumen["claves_evaluadas"] != seleccion["n_claves_comunes"]):
+        return seleccion
+    seleccion = dict(seleccion, eleccion_academica=mejor["metodo"])
+    seleccion["modelo_final"] = dict(
+        metodo=mejor["metodo"], historial="Subidas laborales 2023-04 → 2026-04 (7 cortes)",
+        WAPE_pct=mejor["WAPE_pct"], WAPE_por_corte={p: mejor[f"WAPE_{p}"] for p in PRUEBAS},
+        dif_vs_ganador_numerico_pp=mejor["dif_vs_ultimo_obs_pp"],
+        dif_IC95=[mejor["dif_IC95_inf"], mejor["dif_IC95_sup"]], n_claves=resumen["claves_evaluadas"],
+        parametros=resumen["parametros"], regla=REGLA_MODELO_FINAL,
+        fuente=str(ruta.relative_to(ROOT)).replace("\\", "/"), fuente_sha256=sha256(ruta),
+        limites=resumen["limites"])
+    return seleccion
+
+
 def main():
     tabla = construir_tabla()
     pred, ajustes = predecir_ml(tabla)
@@ -204,12 +235,13 @@ def main():
                      limites=["Cuatro cortes discontinuos; solo uno/dos cortes objetivo para entrenar.",
                               "Evaluación retrospectiva no ciega; no prueba de mejora operativa.",
                               "Sin feriados, nuevos históricos ni predictores Etapas."])
+    seleccion = aplicar_modelo_final(seleccion)
     SALIDA.mkdir(parents=True, exist_ok=True)
     for nombre, frame in salidas.items():
         frame.to_csv(SALIDA / nombre, index=False)
     (SALIDA / "seleccion.json").write_text(json.dumps(seleccion, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     print(ranking.to_string(index=False))
-    print("Ganador numérico:", ganador, "| elección académica:", eleccion)
+    print("Ganador numérico:", ganador, "| elección académica:", seleccion["eleccion_academica"])
 
 
 if __name__ == "__main__":

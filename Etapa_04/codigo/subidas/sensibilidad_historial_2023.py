@@ -3,8 +3,8 @@
 Reutiliza SIN cambios `construir_tabla`, `predecir_ml` y los parámetros fijos de
 `comparacion_modelos.py` (Ridge alpha=10 con escalado, GB de 200 iteraciones). Solo agrega
 al perfil laboral los cortes 2023-04, 2023-08 y 2023-11 y evalúa sobre las MISMAS claves
-comunes que IV publicó (`claves_comunes.csv`). No sobrescribe ninguna salida de IV:
-escribe en `resultados/modelos/subidas/sensibilidad_2023/`.
+comunes que IV publicó (`claves_comunes.csv`). Escribe en `resultados/modelos/subidas/sensibilidad_2023/` y, si el resultado es
+concluyente, registra el modelo final en `seleccion.json` (`aplicar_modelo_final`).
 
 Los libros de 2023 solo traen promedio LABORAL y no tienen columna de modo. Filtro BUS
 (provisional, documentado en Etapa_03/revision_datos_2023.md): filas con paradero de bus
@@ -156,10 +156,15 @@ def main():
         parametros=dict(ridge_alpha=cm.RIDGE_ALPHA, gb=cm.GB_PARAMS, variables=cm.FEATURES),
         limites=["Filtro BUS 2023 por código de servicio; los libros no traen columna de modo.",
                  "Cobertura 2023 menor en Sur (40–42 de 48 franjas completas).",
-                 "Sensibilidad: no reemplaza seleccion.json de IV."])
+                 "La elección final se registra en seleccion.json (bloque modelo_final)."])
     (SALIDA / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Registrar la elección final en seleccion.json, sin tocar el ganador numérico de IV.
+    ruta_sel = cm.RESULTADOS / "seleccion.json"
+    seleccion = cm.aplicar_modelo_final(json.loads(ruta_sel.read_text(encoding="utf-8")))
+    ruta_sel.write_text(json.dumps(seleccion, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     pd.set_option("display.width", 220)
     print(tabla.round(3).to_string(index=False))
+    print("Elección final:", seleccion["eleccion_academica"], "| ganador numérico IV:", seleccion["ganador_numerico"])
 
 
 if __name__ == "__main__":
