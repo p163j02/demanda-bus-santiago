@@ -1,0 +1,163 @@
+{
+  "pregunta": "¿Cambia la elección de IV si se agrega el historial laboral de Subidas 2023?",
+  "claves_evaluadas": 172,
+  "pruebas": [
+    "2025-11",
+    "2026-04"
+  ],
+  "referencia": "IV original (2024-11 →) | Último observado",
+  "reproduce_iv_publicado": true,
+  "filas_bus_2023": {
+    "2023-04": 65049,
+    "2023-08": 65749,
+    "2023-11": 66920
+  },
+  "franjas_completas_2023": {
+    "Oriente": {
+      "2023-04": 46,
+      "2023-08": 45,
+      "2023-11": 44
+    },
+    "Sur": {
+      "2023-04": 40,
+      "2023-08": 40,
+      "2023-11": 42
+    }
+  },
+  "ranking": [
+    {
+      "historial": "IV + 2023 (2023-04 →)",
+      "metodo": "Gradient Boosting (log)",
+      "n": 172,
+      "WAPE_pct": 3.2202,
+      "WAPE_2025-11": 3.0625,
+      "WAPE_2026-04": 3.3745,
+      "sesgo_pct": -2.1609,
+      "dif_vs_ultimo_obs_pp": -0.9062,
+      "dif_IC95_inf": -1.3417,
+      "dif_IC95_sup": -0.4544,
+      "n_entreno_abril": 429.0
+    },
+    {
+      "historial": "IV + 2023 (2023-04 →)",
+      "metodo": "Ridge (log)",
+      "n": 172,
+      "WAPE_pct": 4.1088,
+      "WAPE_2025-11": 4.8313,
+      "WAPE_2026-04": 3.402,
+      "sesgo_pct": -1.5201,
+      "dif_vs_ultimo_obs_pp": -0.0167,
+      "dif_IC95_inf": -0.7273,
+      "dif_IC95_sup": 0.6537,
+      "n_entreno_abril": 429.0
+    },
+    {
+      "historial": "IV + 2023 (2023-04 →)",
+      "metodo": "Último observado",
+      "n": 172,
+      "WAPE_pct": 4.1311,
+      "WAPE_2025-11": 3.6976,
+      "WAPE_2026-04": 4.5553,
+      "sesgo_pct": -1.6798,
+      "dif_vs_ultimo_obs_pp": 0.0,
+      "dif_IC95_inf": 0.0,
+      "dif_IC95_sup": 0.0,
+      "n_entreno_abril": NaN
+    },
+    {
+      "historial": "IV original (2024-11 →)",
+      "metodo": "Último observado",
+      "n": 172,
+      "WAPE_pct": 4.1311,
+      "WAPE_2025-11": 3.6976,
+      "WAPE_2026-04": 4.5553,
+      "sesgo_pct": -1.6798,
+      "dif_vs_ultimo_obs_pp": 0.0,
+      "dif_IC95_inf": 0.0,
+      "dif_IC95_sup": 0.0,
+      "n_entreno_abril": NaN
+    },
+    {
+      "historial": "IV original (2024-11 →)",
+      "metodo": "Media histórica",
+      "n": 172,
+      "WAPE_pct": 4.7881,
+      "WAPE_2025-11": 4.1947,
+      "WAPE_2026-04": 5.3687,
+      "sesgo_pct": -4.5461,
+      "dif_vs_ultimo_obs_pp": 0.6683,
+      "dif_IC95_inf": 0.2137,
+      "dif_IC95_sup": 1.1167,
+      "n_entreno_abril": NaN
+    },
+    {
+      "historial": "IV original (2024-11 →)",
+      "metodo": "Gradient Boosting (log)",
+      "n": 172,
+      "WAPE_pct": 5.0786,
+      "WAPE_2025-11": 7.3905,
+      "WAPE_2026-04": 2.8166,
+      "sesgo_pct": 1.4122,
+      "dif_vs_ultimo_obs_pp": 0.9637,
+      "dif_IC95_inf": 0.3484,
+      "dif_IC95_sup": 1.5828,
+      "n_entreno_abril": 173.0
+    },
+    {
+      "historial": "IV original (2024-11 →)",
+      "metodo": "Ridge (log)",
+      "n": 172,
+      "WAPE_pct": 6.385,
+      "WAPE_2025-11": 6.8813,
+      "WAPE_2026-04": 5.8993,
+      "sesgo_pct": -1.9748,
+      "dif_vs_ultimo_obs_pp": 2.2704,
+      "dif_IC95_inf": 1.4883,
+      "dif_IC95_sup": 3.0284,
+      "n_entreno_abril": 173.0
+    },
+    {
+      "historial": "IV + 2023 (2023-04 →)",
+      "metodo": "Media histórica",
+      "n": 172,
+      "WAPE_pct": 9.6546,
+      "WAPE_2025-11": 9.4325,
+      "WAPE_2026-04": 9.8718,
+      "sesgo_pct": -9.641,
+      "dif_vs_ultimo_obs_pp": 5.5338,
+      "dif_IC95_inf": 5.0229,
+      "dif_IC95_sup": 6.0162,
+      "n_entreno_abril": NaN
+    }
+  ],
+  "fuentes_sha256": {
+    "Tablas de Subidas y Bajadas_abr2023.zip": "790eb03ec0b789eea70279fae692ff9eb23c07ee6152710d935359c4e841d91f",
+    "Tablas de subidas y bajadas ago23.zip": "db0e3c29675581e5e55f15992dae04705cce93f93001f0d9d16d80bb834f5af5",
+    "Tablas de subidas y bajadas nov23.zip": "4d8bb635e45a2a8c63cdf8b58a80af6b53f8fffde652634aec6128e1184f6857"
+  },
+  "parametros": {
+    "ridge_alpha": 10.0,
+    "gb": {
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 0
+    },
+    "variables": [
+      "log_media",
+      "log_ultimo",
+      "hora_sin",
+      "hora_cos",
+      "temporada_nov",
+      "sector_sur"
+    ]
+  },
+  "limites": [
+    "Filtro BUS 2023 por código de servicio; los libros no traen columna de modo.",
+    "Cobertura 2023 menor en Sur (40–42 de 48 franjas completas).",
+    "Sensibilidad: no reemplaza seleccion.json de IV."
+  ]
+}
