@@ -13,49 +13,46 @@ NB = " "  # espacio que no se corta: une cifra y unidad
 PCT = NB + "%"
 
 TEXTOS = {
-    0: ["¿Cuándo se llenan los buses?"],
-    12: ["Pronosticamos cuántas personas suben al bus cada media hora"],
+    0: ["Pronóstico de subidas de buses en Santiago"],
+    12: ["Predecimos cuántas personas suben al bus cada media hora en días laborales"],
     13: ["felipe.farfan1@mail.udp.cl"],
     14: ["cristobal.collado@mail.udp.cl"],
     15: ["bastian.seguin@mail.udp.cl"],
     17: ["Profesor: Jorge Rozas"],
     18: ["Mesa N° ___"],
-    20: ["Los operadores de buses y el DTPM deciden cuántos buses salen y a qué hora. Si subestiman la punta, "
+    20: ["Los operadores de buses y el DTPM deciden cuántos buses salen en cada franja. Si subestiman la punta, "
          "los buses van llenos y la gente espera; si la sobreestiman, circulan vacíos.",
-         "Pronosticamos cuántas personas suben en cada media hora de un día laboral en Oriente (6 comunas) "
-         "y Sur (10 comunas)."],
+         "Pronosticamos las subidas por media hora de un día laboral en Oriente (6 comunas) y Sur (10 comunas)."],
     21: [f"+24{PCT}"],
-    22: [f"Crecimiento de las subidas laborales en Oriente entre abril 2023 y abril 2026 (Sur: +27{PCT}). "
+    22: [f"Crecimiento de las subidas laborales en Oriente, 2023 a 2026 (Sur: +27{PCT}). "
          "Fuente: Subidas por paradero, DTPM."],
-    23: ["Subidas por paradero del DTPM: validaciones bip!, promedio de día laboral.",
-         "7 cortes semestrales (2023 a 2026); 16 comunas × 48 franjas de 30 min.",
-         "Complemento diario con la tabla de Etapas: 30.644 celdas lun-vie."],
-    24: ["Solo buses (sin Metro ni tren). Una comuna sin registro es ausencia, no cero: esa franja no se pronostica.",
-         "Partición temporal: cada corte se entrena solo con los anteriores. Prueba: nov-2025 y abr-2026 (172 franjas)."],
+    23: ["Validaciones BUS del DTPM (promedio de día laboral): 7 cortes semestrales, 2023 a 2026.",
+         "16 comunas × 48 franjas de 30 min."],
+    24: ["Solo buses, sin Metro ni tren. Una comuna sin registro es ausencia, no cero.",
+         "Partición temporal: cada corte se entrena solo con los anteriores. Prueba: nov-2025 y abr-2026, 172 franjas."],
     25: ["Gradient Boosting que corrige la media histórica según la hora, el último valor observado, el sector y la temporada.",
-         "Lo comparamos con media histórica, último observado y Ridge. Con más historia aprende el crecimiento de la demanda."],
-    26: ["Métrica: WAPE = error total / subidas totales.",
-         "Validación temporal de origen móvil, sin datos del futuro.",
+         "Comparado con media histórica, último observado y Ridge."],
+    26: ["WAPE = error total / subidas totales.",
+         "Validación de origen móvil, sin datos del futuro.",
          "Referencia simple: último observado.",
-         "Intervalo de confianza: bootstrap con 2.000 remuestreos."],
-    28: [f"Con 7 cortes, Gradient Boosting baja el error a 3,2{PCT} frente a 4,1{PCT} de la referencia "
-         f"(−0,9{NB}pp, IC 95{PCT} [−1,3; −0,5]) y gana en ambos cortes de prueba. "
-         "Promediar el pasado falla porque la demanda crece."],
-    29: ["Son validaciones bip!, no pasajeros reales (no corrige evasión). Solo días laborales, sin feriados ni "
-         "meses completos. No recomienda frecuencias sin datos de oferta."],
-    31: [f"Hoy la alternativa es repetir lo último observado o promediar años anteriores. Nuestro modelo reduce "
-         f"el error en 22{PCT} frente a esa referencia (4,13{PCT} → 3,22{PCT}).",
-         "Anticipa las puntas de 07:00 y 18:00 de cada sector, con evaluación reproducible y un panel web para explorarlo."],
-    33: ["Sumar meses completos y feriados (los datos diarios de Etapas ya están procesados), corregir por evasión "
+         "Intervalo de confianza: bootstrap, 2.000 remuestreos."],
+    28: [f"Gradient Boosting baja el error a 3,22{PCT} frente a 4,13{PCT} del último observado "
+         f"(IC 95{PCT} de la diferencia: [−1,34; −0,45]) y gana en ambos cortes.",
+         "Gana porque aprende el crecimiento de la demanda."],
+    29: ["Son validaciones BUS, no pasajeros reales (no corrige evasión). Solo días laborales, sin feriados ni "
+         "meses completos. No indica cuántos buses asignar: falta la oferta."],
+    31: [f"Repetir lo último observado o promediar años anteriores es la alternativa hoy. El modelo reduce el "
+         f"error en 22{PCT} frente a esa referencia (4,13{PCT} → 3,22{PCT}).",
+         "Anticipa las puntas de 07:00 y 18:00. Evaluación reproducible y panel web para explorarla."],
+    33: ["Incorporar feriados y meses completos (los datos diarios ya están procesados), corregir por evasión "
          "y cruzar con la oferta de buses.",
-         "Podrían adoptarlo el DTPM o los operadores para programar frecuencias por media hora."],
-    35: [f"Con 3 años de datos, Gradient Boosting pronostica las subidas laborales con 3,2{PCT} de error y supera "
-         f"a la referencia simple (4,1{PCT}) en ambos cortes de prueba.",
-         f"La demanda creció 24{PCT} en Oriente y 27{PCT} en Sur entre 2023 y 2026; por eso el promedio histórico "
-         f"falla (9,7{PCT} de error con 2023).",
-         "Ampliar el historial cambió el modelo ganador: con 4 cortes ganaba la referencia simple."],
+         "Podrían usarlo el DTPM o los operadores para programar frecuencias por media hora."],
+    35: [f"Con historial de 2023 a 2026, Gradient Boosting pronostica las subidas laborales con 3,2{PCT} de error "
+         "y supera a la referencia simple en ambos cortes.",
+         f"La demanda creció 24{PCT} en Oriente y 27{PCT} en Sur: ampliar la historia cambió el modelo ganador "
+         "(con 4 cortes ganaba la referencia simple)."],
 }
-TAMANOS = {0: 76, 12: 36}  # pt: título y frase en una sola línea
+TAMANOS = {0: 60, 12: 34, 28: 36}  # pt: título en dos líneas, frase en una, hallazgo dentro de su recuadro
 IMAGENES = {11: "logo_proyecto.png", 27: "grafico_resultados.png", 36: "qr_repo.png"}
 
 
@@ -68,7 +65,7 @@ def main(plantilla, imagenes):
         for t in parrafos[1:]:
             tf.add_paragraph().text = t
         if i in TAMANOS:
-            for r in tf.paragraphs[0].runs:
+            for r in (r for par in tf.paragraphs for r in par.runs):
                 r.font.size = Pt(TAMANOS[i])
     e = ph[16]._element  # 3 integrantes: se elimina el cuarto correo
     e.getparent().remove(e)
