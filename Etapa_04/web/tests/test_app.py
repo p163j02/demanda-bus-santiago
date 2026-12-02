@@ -29,7 +29,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         d = r.json()
         self.assertEqual(d['cortes'], ['2025-11', '2026-04'])
-        self.assertEqual(len(d['fuentes']), 3)
+        self.assertEqual(len(d['fuentes']), 4)
+        self.assertEqual(d['metodos'][0], 'Gradient Boosting + 2023 (modelo final)')
         self.assertEqual(d['ganador_numerico'], 'Último observado')
         self.assertEqual(d['eleccion_academica'], 'Gradient Boosting (log)')
         self.assertEqual(d['modelo_final']['metodo'], 'Gradient Boosting (log)')
@@ -78,7 +79,7 @@ class ApiTests(unittest.TestCase):
                 filas = [f for f in datos['filas'] if all(f[k] == v for k, v in filtros.items())]
                 self.assertEqual(e['metricas'], evaluar(filas)['metricas'])
                 self.assertEqual(e['cobertura'], evaluar(filas)['cobertura'])
-                self.assertEqual(len({m['n'] for m in e['metricas']}), 1)
+                self.assertEqual(len({m['n'] for m in e['metricas'] if m['WAPE_pct'] is not None}), 1)
 
     def test_filtros_invalidos_y_lectura_solamente(self):
         for path in ['/api/perfil', '/api/perfil?periodo=2030-01&sector=Sur',
@@ -193,3 +194,18 @@ class CalculoYLecturaTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ModeloFinalTests(unittest.TestCase):
+    def test_modelo_final_primero_y_con_su_wape(self):
+        with TestClient(crear_app()) as client:
+            e = client.get('/api/evaluacion').json()
+        iv = {m['metodo']: m for m in e['metricas'] if m['version'] == 'IV laboral'}
+        final = iv['Gradient Boosting + 2023 (modelo final)']
+        self.assertAlmostEqual(final['WAPE_pct'], 3.2202, places=3)
+        self.assertEqual(final['n'], 172)
+        self.assertEqual(min(iv.values(), key=lambda m: m['WAPE_pct'] if m['WAPE_pct'] is not None else 1e9)['metodo'],
+                         'Gradient Boosting + 2023 (modelo final)')
+        iii = [m for m in e['metricas'] if m['version'] == 'III filtrada' and m['metodo'].endswith('(modelo final)')]
+        self.assertIsNone(iii[0]['WAPE_pct'])
+
