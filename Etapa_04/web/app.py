@@ -14,6 +14,11 @@ from fastapi.staticfiles import StaticFiles
 WEB = Path(__file__).resolve().parent
 RESULTADOS = WEB.parent / "resultados/modelos/subidas"
 METODOS = ["Último observado", "Media histórica", "Gradient Boosting (log)", "Ridge (log)"]
+# Modelo final (seleccion.json › modelo_final): GB con historial 2023, se muestra primero.
+# No entra en la validación del experimento de cuatro cortes ni en su ganador numérico.
+FINAL = "Gradient Boosting + 2023 (modelo final)"
+SERIE_FINAL = "IV + 2023 (2023-04 →) | Gradient Boosting (log)"
+METODOS_UI = [FINAL] + METODOS
 VERSIONES = ["IV laboral", "III filtrada"]
 FRANJAS = [f"{m // 60:02d}:{m % 60:02d}" for m in range(0, 1440, 30)]
 UNIDAD = "Suma sectorial de promedios Subidas laborales por franja de 30 minutos"
@@ -59,7 +64,7 @@ def leer_resultados(carpeta):
             if nombre == "predicciones_modelos.csv":
                 fila = filas.setdefault(clave, dict(periodo=clave[0], sector=clave[1], media_hora=clave[2],
                     observado=observado, cobertura_completa=completa, n_antecedentes=antecedentes,
-                    predicciones={v: {m: None for m in METODOS} for v in VERSIONES}))
+                    predicciones={v: {m: None for m in METODOS_UI} for v in VERSIONES}))
                 if (fila["observado"], fila["cobertura_completa"], fila["n_antecedentes"]) != (observado, completa, antecedentes):
                     raise ValueError("Contexto inconsistente entre modelos")
                 fila["predicciones"][version][metodo] = prediccion
@@ -94,7 +99,8 @@ def leer_resultados(carpeta):
     seleccion_bytes = seleccion_path.read_bytes()
     seleccion = json.loads(seleccion_bytes)
     ranking = sorted((m for m in evaluar(list(filas.values()), versiones=VERSIONES[:1])["metricas"]
-                      if m["WAPE_pct"] is not None), key=lambda m: (m["WAPE_pct"], m["MAE"]))
+                      if m["WAPE_pct"] is not None and m["metodo"] in METODOS),
+                     key=lambda m: (m["WAPE_pct"], m["MAE"]))
     ganador = ranking[0]["metodo"] if ranking else None
     tolerancia = float(seleccion["tolerancia_empate_pp"])
     if not math.isfinite(tolerancia) or tolerancia < 0:
@@ -111,6 +117,24 @@ def leer_resultados(carpeta):
             or sorted(seleccion["pruebas"]) != cortes):
         raise ValueError("seleccion.json desactualizado respecto a las predicciones IV")
     fuentes.append({"archivo": seleccion_path.name, "sha256": hashlib.sha256(seleccion_bytes).hexdigest()})
+    sensibilidad = carpeta / "sensibilidad_2023" / "predicciones.csv"
+    if final is not None and sensibilidad.exists():
+        contenido = sensibilidad.read_bytes()
+        n_final = 0
+        for raw in csv.DictReader(contenido.decode("utf-8").splitlines()):
+            if raw["serie"] != SERIE_FINAL:
+                continue
+            fila = filas.get((raw["periodo"], raw["sector"], raw["media_hora"]))
+            observado, prediccion = numero(raw["observado"]), numero(raw["prediccion"])
+            if (fila is None or not fila["cobertura_completa"] or prediccion is None
+                    or not math.isclose(fila["observado"], observado, rel_tol=1e-9)):
+                raise ValueError("Modelo final fuera de la rejilla evaluable de IV")
+            fila["predicciones"][VERSIONES[0]][FINAL] = prediccion
+            n_final += 1
+        if n_final != final["n_claves"]:
+            raise ValueError("Modelo final con soporte distinto al registrado")
+        fuentes.append({"archivo": "sensibilidad_2023/predicciones.csv",
+                        "sha256": hashlib.sha256(contenido).hexdigest()})
     modelo_final = None if final is None else {k: final[k] for k in
                    ["metodo", "historial", "WAPE_pct", "WAPE_por_corte", "dif_vs_ganador_numerico_pp", "dif_IC95", "n_claves"]}
     return dict(filas=list(filas.values()), cortes=cortes, sectores=sectores, fuentes=fuentes,
@@ -136,8 +160,15 @@ def evaluar(filas, versiones=VERSIONES):
     comunes = [f for f in filas if es_comun(f, versiones)]
     total = math.fsum(f["observado"] for f in comunes)
     metricas = []
+    # El modelo final se evalúa solo si hay predicciones suyas (resultados reales de IV).
+    con_final = any(f["predicciones"][v].get(FINAL) is not None for f in filas for v in versiones)
     for version in versiones:
-        for metodo in METODOS:
+        for metodo in (METODOS_UI if con_final else METODOS):
+            if any(f["predicciones"][version].get(metodo) is None for f in comunes):
+                # El modelo final solo existe en IV: sin soporte completo, métricas vacías.
+                metricas.append(dict(version=version, metodo=metodo, n=0, n_cortes=0,
+                                     MAE=None, WAPE_pct=None, sesgo_pct=None))
+                continue
             errores = [f["predicciones"][version][metodo] - f["observado"] for f in comunes]
             absoluto = math.fsum(abs(e) for e in errores)
             metricas.append(dict(version=version, metodo=metodo, n=len(comunes),
@@ -171,7 +202,7 @@ def crear_app(carpeta=RESULTADOS):
     @app.get("/api/cortes")
     def cortes(request: Request):
         datos = request.app.state.datos
-        return dict(cortes=datos["cortes"], sectores=datos["sectores"], metodos=METODOS, versiones=VERSIONES,
+        return dict(cortes=datos["cortes"], sectores=datos["sectores"], metodos=METODOS_UI, versiones=VERSIONES,
                     unidad=UNIDAD, ganador_numerico=datos["ganador_numerico"], criterio=datos["criterio"],
                     eleccion_academica=datos["eleccion_academica"], modelo_final=datos["modelo_final"],
                     fuentes=datos["fuentes"],

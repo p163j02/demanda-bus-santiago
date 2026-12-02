@@ -1,8 +1,9 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const colores = ["#087c79", "#ba642d", "#6352aa", "#397da6"];
-const patrones = ["12 4", "2 4", "10 4 2 4", "10 3 2 3 2 3"];
-const estilos = ["trazos largos", "punteado", "trazo y punto", "trazo y dos puntos"];
+// La primera serie es el modelo final (GB + 2023): violeta de Data Science y línea continua gruesa.
+const colores = ["#6D28D9", "#087c79", "#ba642d", "#9a8fc7", "#397da6"];
+const patrones = ["none", "12 4", "2 4", "10 4 2 4", "10 3 2 3 2 3"];
+const estilos = ["línea continua violeta", "trazos largos", "punteado", "trazo y punto", "trazo y dos puntos"];
 const formato = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
 const firmado = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
 const mostrar = (valor, sufijo = "") => valor == null ? "—" : `${formato.format(valor)}${sufijo}`;
@@ -75,7 +76,7 @@ function dibujarPerfil(perfil, version) {
       continuidad = true;
     });
     svg.append(svgNodo("path", { d: ruta, fill: "none", stroke: serie.color,
-      "stroke-width": serie.nombre === "Observado" ? 2.8 : 1.8,
+      "stroke-width": serie.nombre === "Observado" ? 2.8 : serie.nombre === meta.metodos[0] ? 2.4 : 1.8,
       "stroke-dasharray": serie.patron,
       "data-serie": serie.nombre }));
     // Los puntos permiten ver observaciones aisladas entre dos huecos.
@@ -134,7 +135,7 @@ function renderEvaluacion(evaluacion) {
   $("hallazgo").textContent = `${c.n_completas} objetivos completos; ${c.n_incompletas} incompletos y ${c.n_completas_fuera_comparacion} completos fuera de comparación (${c.n_completas_sin_historia} sin historia). ` +
     (conjunto
       ? (meta.modelo_final
-        ? `Modelo final: ${meta.modelo_final.metodo} con historial ${meta.modelo_final.historial}, WAPE ${mostrar(meta.modelo_final.WAPE_pct, " %")} en estas mismas claves (${firmado.format(meta.modelo_final.dif_vs_ganador_numerico_pp)} pp frente a ${meta.ganador_numerico}, IC 95 % [${firmado.format(meta.modelo_final.dif_IC95[0])}; ${firmado.format(meta.modelo_final.dif_IC95[1])}]). Esta tabla muestra el experimento con cuatro cortes, sin 2023.`
+        ? `Modelo final: Gradient Boosting entrenado con historial ${meta.modelo_final.historial}, WAPE ${mostrar(meta.modelo_final.WAPE_pct, " %")} (${firmado.format(meta.modelo_final.dif_vs_ganador_numerico_pp)} pp frente a ${meta.ganador_numerico}, IC 95 % [${firmado.format(meta.modelo_final.dif_IC95[0])}; ${firmado.format(meta.modelo_final.dif_IC95[1])}]). Los otros métodos usan solo los cuatro cortes 2024–2026; el modelo final no tiene versión III.`
         : `La elección académica conjunta registrada es ${meta.eleccion_academica}. Una victoria en un corte no demuestra estabilidad futura.`)
       : "El ganador de esta selección puede diferir del conjunto. No se elige un modelo basándose solo en su mejor corte.") +
     " La diferencia III/IV no aísla el efecto del filtro laboral: también cambiaron parámetros y escalado.";
